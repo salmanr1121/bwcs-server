@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Badshah Wazir Chor Sipahi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Noto+Nastaliq+Urdu:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-light:#F0D080;--gold-dark:#8B6914;
+  --deep:#1A0A00;--deep2:#2D1500;
+  --paper:#F2E8D0;--paper2:#E8D5AA;--ink:#2C1810;
+  --red:#8B1A1A;--red-light:#C0392B;
+  --green-light:#2ecc71;--blue:#0d2a4a;--blue-light:#3498db;
+  --glow:rgba(201,168,76,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--deep);font-family:'Crimson Pro',serif;color:var(--paper);}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;overflow:hidden;z-index:10;}
+.screen.active{display:flex;}
+.scroller{flex:1;overflow-y:auto;overflow-x:hidden;width:100%;}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.pt{position:absolute;border-radius:50%;background:var(--gold);opacity:0;animation:fpt linear infinite;}
+@keyframes fpt{0%{opacity:0;transform:translateY(105vh)}10%{opacity:.5}90%{opacity:.2}100%{opacity:0;transform:translateY(-5vh)}}
+/* INTRO */
+#intro{background:radial-gradient(ellipse at center,#2D1500,#050100);justify-content:center;align-items:center;gap:16px;}
+.fp{position:absolute;background:linear-gradient(135deg,#F5EDD5,#DEC990);border-radius:3px;box-shadow:2px 2px 8px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--ink);animation:fpa linear infinite;opacity:0;}
+@keyframes fpa{0%{opacity:0;transform:translateY(110vh) rotate(-15deg)}15%{opacity:.7}85%{opacity:.3}100%{opacity:0;transform:translateY(-10vh) rotate(25deg)}}
+.i-crown{font-size:68px;animation:cpulse 2s ease-in-out infinite;filter:drop-shadow(0 0 20px var(--gold));}
+@keyframes cpulse{0%,100%{transform:scale(1) translateY(0);filter:drop-shadow(0 0 20px var(--gold))}50%{transform:scale(1.08) translateY(-5px);filter:drop-shadow(0 0 40px #F0D080)}}
+.i-title{font-family:'Cinzel Decorative',serif;font-size:clamp(20px,5.5vw,30px);font-weight:900;color:var(--gold);text-shadow:0 0 30px var(--glow),2px 2px 0 var(--gold-dark);text-align:center;line-height:1.35;animation:tglow 3s ease-in-out infinite;}
+@keyframes tglow{0%,100%{text-shadow:0 0 30px var(--glow),2px 2px 0 var(--gold-dark)}50%{text-shadow:0 0 55px rgba(201,168,76,.9),2px 2px 0 var(--gold-dark)}}
+.i-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:17px;color:var(--paper2);opacity:.8;direction:rtl;}
+.i-tag{font-family:'Playfair Display',serif;font-style:italic;font-size:12px;color:var(--paper2);opacity:.5;}
+.ibtn{padding:15px 46px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-dark));background-size:200%;border:none;border-radius:5px;font-family:'Cinzel Decorative',serif;font-size:14px;font-weight:700;color:var(--deep);letter-spacing:2px;cursor:pointer;animation:shimmer 2s linear infinite;box-shadow:0 4px 22px rgba(201,168,76,.5);transition:transform .2s;}
+.ibtn:active{transform:scale(.95);}
+@keyframes shimmer{0%{background-position:0% center}100%{background-position:200% center}}
+.vtag{position:absolute;bottom:18px;font-size:10px;color:var(--gold-dark);letter-spacing:2px;}
+/* SHARED */
+.dborder{width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--gold-dark) 0,var(--gold-dark) 4px,transparent 4px,transparent 9px);opacity:.35;margin:6px 0;}
+.slbl{font-family:'Cinzel Decorative',serif;font-size:10px;color:var(--gold-dark);letter-spacing:2px;width:100%;margin:8px 0 4px;}
+.shdr{width:100%;padding:46px 18px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(201,168,76,.15);flex-shrink:0;}
+.bbtn{width:38px;height:38px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;flex-shrink:0;transition:all .2s;}
+.bbtn:active{background:rgba(201,168,76,.2);}
+.stitle{font-family:'Cinzel Decorative',serif;font-size:16px;color:var(--gold);flex:1;}
+.ssub{font-size:11px;color:var(--gold-dark);}
+.bigbtn{width:100%;padding:17px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));border:none;border-radius:12px;font-family:'Cinzel Decorative',serif;font-size:14px;color:var(--deep);letter-spacing:2px;cursor:pointer;animation:shimmer 2s linear infinite;background-size:200%;box-shadow:0 5px 22px rgba(201,168,76,.4);margin-top:6px;transition:transform .2s;}
+.bigbtn:active{transform:scale(.97);}
+.inp{width:100%;background:rgba(45,21,0,.8);border:1px solid rgba(201,168,76,.25);border-radius:10px;padding:14px 16px;color:var(--paper);font-family:'Crimson Pro',serif;font-size:16px;outline:none;margin:4px 0;}
+.inp::placeholder{color:rgba(242,232,208,.3);}
+.inp:focus{border-color:var(--gold);}
+.sbox{width:100%;background:rgba(45,21,0,.7);border:1px solid rgba(201,168,76,.18);border-radius:12px;overflow:hidden;}
+.sitem{display:flex;align-items:center;padding:13px 16px;border-bottom:1px solid rgba(201,168,76,.08);gap:12px;}
+.sitem:last-child{border-bottom:none;}
+.sicon{font-size:22px;width:28px;text-align:center;}
+.slabel{flex:1;font-size:14px;color:var(--paper);}
+.ssubl{font-size:10px;color:var(--paper2);opacity:.55;margin-top:1px;}
+.tg{width:46px;height:26px;border-radius:13px;position:relative;cursor:pointer;transition:background .3s;flex-shrink:0;}
+.tg.on{background:var(--gold);}
+.tg.off{background:rgba(201,168,76,.2);}
+.tgk{position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .3s;box-shadow:0 1px 4px rgba(0,0,0,.3);}
+.tg.on .tgk{left:23px;}
+.tg.off .tgk{left:3px;}
+.sval{font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);}
+/* BOTTOM NAV */
+.bnav{position:sticky;bottom:0;width:100%;background:linear-gradient(0deg,rgba(5,1,0,.99),rgba(8,3,0,.9));border-top:1px solid rgba(201,168,76,.18);display:flex;justify-content:space-around;padding:9px 0 14px;flex-shrink:0;}
+.ni{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:.45;transition:opacity .2s;padding:3px 12px;}
+.ni.act{opacity:1;}
+.ni-i{font-size:20px;}
+.ni-l{font-size:9px;color:var(--gold);letter-spacing:.5px;font-family:'Cinzel Decorative',serif;}
+/* PROFILE CREATE */
+#profileCreate{background:radial-gradient(ellipse at center,#1A0800,#030100);justify-content:flex-start;align-items:center;}
+.pc-body{width:100%;flex:1;overflow-y:auto;padding:20px 20px 30px;display:flex;flex-direction:column;gap:10px;align-items:center;}
+.pc-title{font-family:'Cinzel Decorative',serif;font-size:20px;color:var(--gold);text-align:center;margin-bottom:3px;}
+.pc-sub{font-size:12px;color:var(--paper2);opacity:.6;text-align:center;}
+.av-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%;margin:8px 0;}
+.av-opt{width:100%;aspect-ratio:1;border-radius:50%;background:rgba(45,21,0,.8);border:2px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;transition:all .2s;}
+.av-opt.sel{border-color:var(--gold);background:rgba(201,168,76,.15);box-shadow:0 0 14px rgba(201,168,76,.4);}
+.lang-row{display:flex;gap:8px;width:100%;}
+.lbtn{flex:1;padding:10px;background:rgba(45,21,0,.8);border:1px solid rgba(201,168,76,.2);border-radius:8px;color:var(--paper2);font-size:12px;cursor:pointer;text-align:center;transition:all .2s;}
+.lbtn.sel{border-color:var(--gold);background:rgba(201,168,76,.1);color:var(--gold);}
+/* HOME */
+#home{background:radial-gradient(ellipse at 30% 0%,#2D1500,#080300);justify-content:flex-start;}
+.h-header{width:100%;padding:46px 18px 10px;display:flex;align-items:center;justify-content:space-between;}
+.h-logo{font-family:'Cinzel Decorative',serif;font-size:13px;color:var(--gold);}
+.ppill{display:flex;align-items:center;gap:8px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);border-radius:20px;padding:6px 12px;cursor:pointer;}
+.pav{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:16px;}
+.pname{font-size:12px;color:var(--paper2);}
+.prank{font-size:10px;color:var(--gold);font-family:'Cinzel Decorative',serif;}
+.h-hero{width:100%;padding:6px 18px 12px;display:flex;flex-direction:column;align-items:center;gap:7px;}
+.cfan{display:flex;position:relative;height:90px;width:220px;justify-content:center;}
+.hcard{position:absolute;width:58px;height:74px;background:linear-gradient(145deg,#F5EDD5,#DEC990);border-radius:6px;border:1px solid rgba(201,168,76,.5);box-shadow:3px 5px 14px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9px;color:var(--ink);font-weight:700;cursor:pointer;transition:transform .3s;}
+.hcard:nth-child(1){transform:rotate(-18deg) translateX(-55px);z-index:1;}
+.hcard:nth-child(2){transform:rotate(-6deg) translateX(-18px);z-index:2;}
+.hcard:nth-child(3){transform:rotate(6deg) translateX(18px);z-index:3;}
+.hcard:nth-child(4){transform:rotate(18deg) translateX(55px);z-index:4;}
+.hcard:hover{transform:translateY(-10px) rotate(0deg)!important;z-index:10;}
+.he{font-size:22px;}
+.htitle{font-family:'Cinzel Decorative',serif;font-size:clamp(14px,4vw,20px);color:var(--gold);text-align:center;text-shadow:0 0 18px var(--glow);}
+.xplbl{font-size:10px;color:var(--gold-dark);letter-spacing:1px;}
+.xpwrap{width:100%;max-width:300px;height:6px;background:rgba(201,168,76,.1);border-radius:10px;border:1px solid rgba(201,168,76,.15);overflow:hidden;}
+.xpfill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));border-radius:10px;transition:width 1s ease;}
+.mgrid{width:100%;padding:0 14px 8px;display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.mbtn{background:linear-gradient(145deg,rgba(45,21,0,.95),rgba(20,8,0,.98));border:1px solid rgba(201,168,76,.22);border-radius:12px;padding:15px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;}
+.mbtn:active{transform:scale(.95);border-color:var(--gold);}
+.mbtn.full{grid-column:1/-1;flex-direction:row;justify-content:center;gap:14px;padding:19px;background:linear-gradient(135deg,var(--gold-dark),#6B4F10,var(--gold-dark));border-color:var(--gold);box-shadow:0 5px 22px rgba(201,168,76,.35);}
+.mbtn.full .mlbl{color:var(--deep);font-size:16px;}
+.mico{font-size:28px;}
+.mlbl{font-family:'Cinzel Decorative',serif;font-size:11px;color:var(--gold);text-align:center;letter-spacing:.5px;}
+.msub{font-size:9px;color:var(--paper2);opacity:.55;text-align:center;}
+.odot{display:inline-block;width:8px;height:8px;background:#00E676;border-radius:50%;box-shadow:0 0 8px #00E676;animation:pdot 1.5s infinite;}
+@keyframes pdot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+/* ONLINE */
+#onlineLobby{background:radial-gradient(ellipse at center,#0d1a2d,#020508);justify-content:flex-start;}
+.obody{flex:1;overflow-y:auto;width:100%;padding:14px 18px 20px;display:flex;flex-direction:column;gap:10px;}
+.sbanner{width:100%;background:rgba(13,74,74,.3);border:1px solid rgba(78,205,196,.25);border-radius:12px;padding:13px;display:flex;align-items:center;gap:12px;}
+.sdot{width:14px;height:14px;border-radius:50%;background:#00E676;box-shadow:0 0 14px #00E676;animation:pdot 1.5s infinite;flex-shrink:0;}
+.ooption{width:100%;background:rgba(13,26,45,.8);border:1px solid rgba(52,152,219,.25);border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .22s;}
+.ooption:active{border-color:var(--blue-light);background:rgba(52,152,219,.1);}
+.oo-ico{font-size:36px;}
+.oo-ttl{font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--blue-light);margin-bottom:3px;}
+.oo-dsc{font-size:12px;color:var(--paper2);opacity:.7;}
+.rlistbox{width:100%;background:rgba(13,26,45,.7);border:1px solid rgba(52,152,219,.2);border-radius:12px;overflow:hidden;}
+.rlbh{padding:12px 16px;border-bottom:1px solid rgba(52,152,219,.15);display:flex;justify-content:space-between;align-items:center;}
+.rlbt{font-family:'Cinzel Decorative',serif;font-size:11px;color:var(--blue-light);}
+.ritem{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(52,152,219,.1);gap:12px;cursor:pointer;transition:background .2s;}
+.ritem:last-child{border-bottom:none;}
+.ritem:active{background:rgba(52,152,219,.08);}
+.rjoin{padding:7px 14px;background:linear-gradient(135deg,var(--blue),var(--blue-light));border:none;border-radius:7px;font-family:'Cinzel Decorative',serif;font-size:10px;color:var(--paper);cursor:pointer;letter-spacing:.5px;}
+/* CREATE ROOM */
+#createRoom{background:radial-gradient(ellipse at center,#0d1a2d,#020508);justify-content:flex-start;}
+.crbody{flex:1;overflow-y:auto;width:100%;padding:14px 18px 20px;display:flex;flex-direction:column;gap:12px;}
+.codedisp{width:100%;background:rgba(13,26,45,.9);border:2px solid var(--gold);border-radius:14px;padding:22px;text-align:center;}
+.codelbl{font-size:11px;color:var(--gold-dark);letter-spacing:2px;font-family:'Cinzel Decorative',serif;margin-bottom:8px;}
+.codeval{font-family:'Cinzel Decorative',serif;font-size:38px;color:var(--gold);letter-spacing:10px;text-shadow:0 0 20px var(--glow);}
+.codecopy{margin-top:8px;padding:8px 20px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.35);border-radius:8px;font-size:11px;color:var(--gold);cursor:pointer;font-family:'Cinzel Decorative',serif;letter-spacing:1px;}
+.sharerow{margin-top:8px;display:flex;gap:8px;justify-content:center;}
+.wlist{width:100%;background:rgba(13,26,45,.8);border:1px solid rgba(201,168,76,.2);border-radius:12px;overflow:hidden;}
+.wlh{padding:12px 16px;border-bottom:1px solid rgba(201,168,76,.15);font-family:'Cinzel Decorative',serif;font-size:11px;color:var(--gold);}
+.witem{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(201,168,76,.08);}
+.witem:last-child{border-bottom:none;}
+.wav{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:18px;}
+.wbadge{font-size:10px;padding:3px 9px;border-radius:10px;background:rgba(201,168,76,.15);color:var(--gold);border:1px solid rgba(201,168,76,.25);}
+.wbadge.host{background:rgba(201,168,76,.25);border-color:var(--gold);}
+.roomstartbtn{width:100%;padding:17px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));border:none;border-radius:12px;font-family:'Cinzel Decorative',serif;font-size:14px;color:var(--deep);letter-spacing:2px;cursor:pointer;animation:shimmer 2s linear infinite;background-size:200%;box-shadow:0 5px 22px rgba(201,168,76,.4);transition:transform .2s;}
+.roomstartbtn:active{transform:scale(.97);}
+/* JOIN ROOM */
+#joinRoom{background:radial-gradient(ellipse at center,#0d1a2d,#020508);justify-content:flex-start;}
+.jrbody{flex:1;overflow-y:auto;width:100%;padding:14px 18px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;}
+.centry{width:100%;background:rgba(13,26,45,.9);border:2px solid rgba(201,168,76,.3);border-radius:14px;padding:20px;text-align:center;}
+.centlbl{font-size:12px;color:var(--gold-dark);letter-spacing:2px;font-family:'Cinzel Decorative',serif;margin-bottom:14px;}
+.cboxes{display:flex;gap:10px;justify-content:center;}
+.cbox{width:48px;height:58px;background:rgba(45,21,0,.9);border:2px solid rgba(201,168,76,.25);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel Decorative',serif;font-size:22px;color:var(--gold);transition:border-color .2s;}
+.cbox.cur{border-color:var(--gold);box-shadow:0 0 12px rgba(201,168,76,.3);}
+.cbox.fil{border-color:rgba(201,168,76,.5);}
+.ckbd{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.kbtn{padding:16px;background:rgba(13,26,45,.8);border:1px solid rgba(52,152,219,.2);border-radius:10px;font-family:'Cinzel Decorative',serif;font-size:18px;color:var(--paper);cursor:pointer;text-align:center;transition:all .15s;}
+.kbtn:active{background:rgba(52,152,219,.15);border-color:var(--blue-light);transform:scale(.92);}
+.kdel{background:rgba(139,26,26,.2);border-color:rgba(139,26,26,.3);color:var(--red-light);}
+.jcbtn{width:100%;padding:17px;background:linear-gradient(135deg,var(--blue),var(--blue-light));border:none;border-radius:12px;font-family:'Cinzel Decorative',serif;font-size:14px;color:var(--paper);letter-spacing:2px;cursor:pointer;opacity:.4;transition:all .3s;}
+.jcbtn.rdy{opacity:1;box-shadow:0 5px 22px rgba(52,152,219,.4);}
+/* SETUP */
+#setup{background:radial-gradient(ellipse at center,#1A0800,#030100);justify-content:flex-start;}
+.setupbody{flex:1;overflow-y:auto;width:100%;padding:14px 18px 20px;display:flex;flex-direction:column;gap:10px;}
+.prow{display:flex;align-items:center;gap:10px;background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.14);border-radius:10px;padding:10px 13px;animation:slin .3s ease;}
+@keyframes slin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+.pnum{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.pinp{flex:1;background:transparent;border:none;outline:none;color:var(--paper);font-family:'Crimson Pro',serif;font-size:15px;}
+.pinp::placeholder{color:rgba(242,232,208,.3);}
+.rmbtn{background:rgba(139,26,26,.2);border:1px solid rgba(139,26,26,.3);color:var(--red-light);border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.addbtn{width:100%;padding:12px;background:transparent;border:1px dashed rgba(201,168,76,.3);border-radius:10px;color:var(--gold-dark);font-family:'Cinzel Decorative',serif;font-size:11px;letter-spacing:1px;cursor:pointer;}
+.mgrid2{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.mcard{background:rgba(45,21,0,.7);border:1px solid rgba(201,168,76,.18);border-radius:10px;padding:12px;cursor:pointer;transition:all .2s;text-align:center;}
+.mcard.sel{border-color:var(--gold);background:rgba(201,168,76,.1);box-shadow:0 0 14px rgba(201,168,76,.2);}
+.mci{font-size:24px;margin-bottom:3px;}
+.mcn{font-family:'Cinzel Decorative',serif;font-size:10px;color:var(--gold);letter-spacing:.5px;}
+.mcd{font-size:9px;color:var(--paper2);opacity:.55;margin-top:2px;}
+.rrow{width:100%;display:flex;align-items:center;background:rgba(45,21,0,.7);border:1px solid rgba(201,168,76,.18);border-radius:10px;padding:12px 16px;gap:12px;}
+.stepper{display:flex;align-items:center;gap:12px;}
+.stbtn{width:32px;height:32px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold);font-size:18px;transition:all .15s;}
+.stbtn:active{background:rgba(201,168,76,.3);transform:scale(.9);}
+.rcnt{font-family:'Cinzel Decorative',serif;font-size:19px;color:var(--gold);min-width:24px;text-align:center;}
+.scorebox{width:100%;background:rgba(45,21,0,.7);border:1px solid rgba(201,168,76,.18);border-radius:10px;padding:13px;}
+.srow{display:flex;align-items:center;justify-content:space-between;margin:5px 0;}
+/* SHUFFLE */
+#shuffle{background:radial-gradient(ellipse at center,#1A0800,#020100);justify-content:center;gap:26px;}
+.shuf-t{font-family:'Cinzel Decorative',serif;font-size:20px;color:var(--gold);text-align:center;text-shadow:0 0 20px var(--glow);}
+.shuf-a{position:relative;width:200px;height:200px;display:flex;align-items:center;justify-content:center;}
+.scard{position:absolute;width:76px;height:96px;background:linear-gradient(145deg,#F5EDD5,#DEC990);border-radius:6px;border:2px solid rgba(201,168,76,.55);box-shadow:3px 5px 16px rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-size:28px;animation:sanim .5s ease-in-out infinite alternate;}
+.scard:nth-child(1){transform:rotate(-20deg) translate(-32px,10px);animation-delay:0s;}
+.scard:nth-child(2){transform:rotate(-7deg) translate(-10px,-5px);animation-delay:.1s;}
+.scard:nth-child(3){transform:rotate(7deg) translate(10px,-5px);animation-delay:.2s;}
+.scard:nth-child(4){transform:rotate(20deg) translate(32px,10px);animation-delay:.3s;}
+@keyframes sanim{from{filter:brightness(1)}to{filter:brightness(1.3) drop-shadow(0 0 6px var(--gold))}}
+.sprogw{width:200px;height:4px;background:rgba(201,168,76,.15);border-radius:2px;overflow:hidden;}
+.sprog{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));border-radius:2px;width:0%;transition:width .08s;}
+/* REVEAL */
+#reveal{background:#030100;justify-content:center;gap:16px;}
+.rpname{font-family:'Cinzel Decorative',serif;font-size:13px;color:var(--paper2);letter-spacing:2px;text-align:center;}
+.rinst{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--gold-dark);text-align:center;padding:0 24px;}
+.pwrap{position:relative;width:178px;height:218px;cursor:pointer;perspective:900px;}
+.pouter{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1);}
+.pface{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;}
+.pfront{background:linear-gradient(145deg,#F5EDD5,#DEC990);border:2px solid rgba(201,168,76,.5);box-shadow:4px 6px 22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.3);}
+.pback{background:linear-gradient(145deg,#F5EDD5,#DEC990);border:2px solid rgba(201,168,76,.5);transform:rotateY(180deg);box-shadow:4px 6px 22px rgba(0,0,0,.7);}
+.pq{font-size:60px;color:var(--ink);font-weight:900;}
+.plines{display:flex;flex-direction:column;gap:5px;padding:0 18px;width:100%;}
+.pl{height:2px;background:rgba(44,24,16,.15);border-radius:1px;}
+.hhint{font-size:11px;color:var(--ink);opacity:.4;font-family:'Crimson Pro',serif;}
+.rebig{font-size:56px;}
+.rnbig{font-family:'Cinzel Decorative',serif;font-size:20px;color:var(--ink);font-weight:900;}
+.rurdu{font-family:'Noto Nastaliq Urdu',serif;font-size:14px;color:var(--ink);opacity:.7;direction:rtl;}
+.rdesc{font-size:11px;color:var(--ink);opacity:.6;text-align:center;padding:0 10px;}
+.hring{position:absolute;inset:0;pointer-events:none;}
+.hring svg{width:100%;height:100%;position:absolute;inset:0;}
+.hring circle{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:630;stroke-dashoffset:630;stroke-linecap:round;transform-origin:center;transform:rotate(-90deg);filter:drop-shadow(0 0 6px var(--gold));}
+.rtimer{width:190px;height:4px;background:rgba(201,168,76,.18);border-radius:2px;overflow:hidden;}
+.rtbar{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));border-radius:2px;width:100%;}
+.narrbox{padding:9px 16px;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.18);border-radius:18px;}
+.narrtext{font-family:'Playfair Display',serif;font-style:italic;font-size:12px;color:var(--gold);text-align:center;}
+/* PRIVACY */
+#privacyOverlay{position:fixed;inset:0;background:var(--deep);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
+.po-icon{font-size:62px;opacity:.65;}
+.po-title{font-family:'Cinzel Decorative',serif;font-size:13px;color:var(--gold);text-align:center;padding:0 28px;}
+.po-sub{font-size:12px;color:var(--paper2);opacity:.5;}
+.po-next{font-family:'Cinzel Decorative',serif;font-size:18px;color:var(--gold);margin-top:6px;}
+.passbtn{padding:15px 42px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));border:none;border-radius:8px;font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--deep);letter-spacing:1px;cursor:pointer;margin-top:8px;}
+.passbtn:active{transform:scale(.95);}
+/* GUESS */
+#guess{background:radial-gradient(ellipse at top,#1A0800,#030100);justify-content:flex-start;}
+.gbody{flex:1;overflow-y:auto;width:100%;padding:14px 18px 20px;display:flex;flex-direction:column;gap:10px;}
+.gctx{width:100%;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);border-radius:12px;padding:13px;display:flex;align-items:center;gap:12px;}
+.gplayer{display:flex;align-items:center;gap:12px;background:rgba(45,21,0,.8);border:1px solid rgba(201,168,76,.14);border-radius:10px;padding:14px 15px;cursor:pointer;transition:all .2s;}
+.gplayer.sel{border-color:var(--gold);background:rgba(201,168,76,.11);box-shadow:0 0 16px rgba(201,168,76,.2);}
+.gav{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:2px solid rgba(201,168,76,.35);}
+.gcheck{width:24px;height:24px;border-radius:50%;border:2px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;font-size:13px;}
+.gplayer.sel .gcheck{background:var(--gold);border-color:var(--gold);color:var(--deep);}
+.cfbtn{width:100%;padding:16px;background:linear-gradient(135deg,var(--red),#6B0000);border:none;border-radius:10px;font-family:'Cinzel Decorative',serif;font-size:13px;color:var(--paper);letter-spacing:1px;cursor:pointer;opacity:.35;transition:all .2s;}
+.cfbtn.rdy{opacity:1;animation:pbtn 1.5s ease-in-out infinite;}
+@keyframes pbtn{0%,100%{box-shadow:0 4px 16px rgba(139,26,26,.3)}50%{box-shadow:0 4px 28px rgba(192,57,43,.65)}}
+/* RESULT */
+#result{background:radial-gradient(ellipse at center,#0A0500,#020100);justify-content:flex-start;}
+.resbody{flex:1;overflow-y:auto;width:100%;padding:12px 18px 20px;display:flex;flex-direction:column;gap:10px;}
+.rsbanner{width:100%;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:7px;}
+.rsbanner.ok{background:linear-gradient(135deg,rgba(0,100,0,.28),rgba(0,55,0,.18));border:1px solid rgba(0,200,0,.28);}
+.rsbanner.ng{background:linear-gradient(135deg,rgba(139,26,26,.28),rgba(80,0,0,.18));border:1px solid rgba(200,0,0,.28);}
+.rverd{font-family:'Cinzel Decorative',serif;font-size:21px;font-weight:900;}
+.rsbanner.ok .rverd{color:#00E676;}
+.rsbanner.ng .rverd{color:var(--red-light);}
+.rdesc{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--paper2);text-align:center;opacity:.85;}
+.rgrid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.rrc{background:rgba(45,21,0,.8);border:1px solid rgba(201,168,76,.18);border-radius:10px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:3px;animation:cpop .4s ease both;}
+@keyframes cpop{from{transform:scale(.8) translateY(18px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.sboard{width:100%;background:rgba(15,5,0,.9);border:1px solid rgba(201,168,76,.18);border-radius:12px;overflow:hidden;}
+.sbh{background:linear-gradient(135deg,rgba(201,168,76,.14),rgba(201,168,76,.05));padding:12px 16px;display:flex;justify-content:space-between;border-bottom:1px solid rgba(201,168,76,.14);}
+.srow{display:flex;align-items:center;padding:10px 15px;border-bottom:1px solid rgba(201,168,76,.07);gap:10px;}
+.srow:last-child{border-bottom:none;}
+.srrank{width:24px;font-family:'Cinzel Decorative',serif;font-size:13px;color:var(--gold-dark);text-align:center;}
+.srrank.top{color:var(--gold);font-size:17px;}
+.srav{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.srpts{font-family:'Cinzel Decorative',serif;font-size:16px;color:var(--gold);}
+.srdelta{font-size:11px;color:#00E676;min-width:32px;text-align:right;}
+.reactrow{width:100%;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;}
+.rchip{background:rgba(45,21,0,.9);border:1px solid rgba(201,168,76,.18);border-radius:20px;padding:6px 13px;font-size:12px;color:var(--paper2);cursor:pointer;transition:all .2s;}
+.rchip:active{background:rgba(201,168,76,.14);border-color:var(--gold);}
+.arow{width:100%;display:flex;gap:9px;}
+.nxtbtn{flex:1;padding:15px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));border:none;border-radius:10px;font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--deep);cursor:pointer;}
+.endbtn{padding:15px 18px;background:transparent;border:1px solid rgba(139,26,26,.45);border-radius:10px;color:var(--red-light);font-family:'Cinzel Decorative',serif;font-size:11px;cursor:pointer;}
+/* WINNER */
+#winner{background:radial-gradient(ellipse at center,#1A0800,#020100);justify-content:flex-start;align-items:center;}
+.wbody{flex:1;overflow-y:auto;width:100%;padding:20px 18px 30px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+/* PROFILE */
+#profile{background:radial-gradient(ellipse at center,#1A0800,#030100);justify-content:flex-start;}
+.pbody{flex:1;overflow-y:auto;width:100%;padding:14px 18px 20px;display:flex;flex-direction:column;gap:10px;}
+.phero{width:100%;background:rgba(45,21,0,.7);border:1px solid rgba(201,168,76,.2);border-radius:14px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:7px;}
+.phav{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:40px;border:3px solid var(--gold);box-shadow:0 0 20px rgba(201,168,76,.4);}
+.phname{font-family:'Cinzel Decorative',serif;font-size:18px;color:var(--gold);}
+.phrank{font-size:12px;color:var(--paper2);opacity:.7;}
+.statgrid{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.statbox{background:rgba(45,21,0,.7);border:1px solid rgba(201,168,76,.18);border-radius:10px;padding:12px;text-align:center;}
+.statval{font-family:'Cinzel Decorative',serif;font-size:20px;color:var(--gold);}
+.statlbl{font-size:9px;color:var(--paper2);opacity:.6;margin-top:2px;letter-spacing:.5px;}
+.rankroad{width:100%;background:rgba(45,21,0,.7);border:1px solid rgba(201,168,76,.18);border-radius:12px;padding:14px;}
+.rankstep{display:flex;align-items:center;gap:10px;margin-bottom:7px;}
+.achgrid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.achcard{background:rgba(45,21,0,.7);border:1px solid rgba(201,168,76,.18);border-radius:10px;padding:12px;text-align:center;}
+.achcard.locked{opacity:.4;}
+/* HTP */
+#howtoplay{background:radial-gradient(ellipse at center,#1A0800,#030100);justify-content:flex-start;}
+.htpbody{flex:1;overflow-y:auto;width:100%;padding:14px 18px 20px;display:flex;flex-direction:column;gap:9px;}
+.htpc{width:100%;background:rgba(45,21,0,.7);border:1px solid rgba(201,168,76,.18);border-radius:12px;padding:14px;display:flex;gap:12px;}
+.htps{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Cinzel Decorative',serif;font-size:13px;color:var(--deep);font-weight:700;flex-shrink:0;}
+.rshow{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.rolecard{background:rgba(45,21,0,.7);border-radius:10px;padding:12px;text-align:center;border:1px solid rgba(201,168,76,.14);}
+/* LB */
+#leaderboard{background:radial-gradient(ellipse at center,#1A0800,#030100);justify-content:flex-start;}
+.lbbody{flex:1;overflow-y:auto;width:100%;padding:14px 18px 20px;display:flex;flex-direction:column;gap:10px;}
+.podium{width:100%;display:flex;align-items:flex-end;justify-content:center;gap:6px;height:128px;padding:0 8px;}
+.pslot{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.pav{font-size:20px;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;}
+.pbar{width:72px;background:linear-gradient(180deg,rgba(201,168,76,.28),rgba(201,168,76,.08));border:1px solid rgba(201,168,76,.28);border-radius:4px 4px 0 0;display:flex;align-items:center;justify-content:center;}
+.pslot:nth-child(1) .pbar{height:66px;}
+.pslot:nth-child(2) .pbar{height:98px;background:linear-gradient(180deg,rgba(201,168,76,.5),rgba(201,168,76,.18));border-color:var(--gold);}
+.pslot:nth-child(3) .pbar{height:50px;}
+.lbrow{display:flex;align-items:center;padding:10px 14px;gap:10px;background:rgba(45,21,0,.5);border-radius:8px;margin-bottom:5px;}
+.lbrow.me{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.22);}
+/* THEMES */
+#themes{background:radial-gradient(ellipse at center,#1A0800,#030100);justify-content:flex-start;}
+.thbody{flex:1;overflow-y:auto;width:100%;padding:14px 18px 20px;display:flex;flex-direction:column;gap:8px;}
+.thcard{width:100%;border-radius:12px;padding:15px;display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid rgba(201,168,76,.18);transition:all .22s;}
+.thcard.act{box-shadow:0 0 20px rgba(201,168,76,.3);}
+.thprev{width:54px;height:54px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.thbadge{padding:4px 10px;border-radius:10px;font-size:10px;font-family:'Cinzel Decorative',serif;}
+.bfree{background:rgba(46,204,113,.15);color:var(--green-light);border:1px solid rgba(46,204,113,.3);}
+.block{background:rgba(139,26,26,.15);color:var(--red-light);border:1px solid rgba(139,26,26,.3);}
+.bact{background:rgba(201,168,76,.2);color:var(--gold);border:1px solid rgba(201,168,76,.4);}
+/* SETTINGS */
+#settings{background:radial-gradient(ellipse at center,#1A0800,#030100);justify-content:flex-start;}
+.setbody{flex:1;overflow-y:auto;width:100%;padding:14px 18px 20px;display:flex;flex-direction:column;gap:8px;}
+/* CINEMATIC */
+#cinematic{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;pointer-events:none;transition:opacity .3s;}
+#cinematic.show{opacity:1;pointer-events:all;}
+.cem{font-size:70px;animation:cinpop .5s ease both .1s;}
+.ctxt{font-family:'Cinzel Decorative',serif;font-size:25px;color:var(--gold);text-shadow:0 0 40px var(--glow);text-align:center;animation:cinpop .5s ease both;}
+.csub{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:var(--paper2);opacity:.8;}
+@keyframes cinpop{from{transform:scale(.4);opacity:0;letter-spacing:12px}to{transform:scale(1);opacity:1;letter-spacing:2px}}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:rgba(45,21,0,.97);border:1px solid var(--gold);border-radius:22px;padding:10px 22px;font-family:'Cinzel Decorative',serif;font-size:11px;color:var(--gold);letter-spacing:1px;z-index:300;white-space:nowrap;animation:toa 2.8s ease both;}
+@keyframes toa{0%{opacity:0;transform:translateX(-50%) translateY(10px)}12%{opacity:1;transform:translateX(-50%) translateY(0)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-8px)}}
+.cfp{position:fixed;pointer-events:none;z-index:200;border-radius:2px;animation:cfall ease-in forwards;}
+@keyframes cfall{0%{opacity:1;transform:translateY(-20px) rotate(0)}100%{opacity:0;transform:translateY(100vh) rotate(800deg)}}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:rgba(201,168,76,.28);border-radius:2px;}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+
+<!-- INTRO -->
+<div id="intro" class="screen active">
+  <div class="i-crown">👑</div>
+  <div class="i-title">BADSHAH<br>WAZIR<br>CHOR SIPAHI</div>
+  <div class="i-urdu">بادشاہ وزیر چور سپاہی</div>
+  <div class="i-tag">The paper game of our childhood</div>
+  <div class="dborder" style="max-width:200px;margin:4px 0;"></div>
+  <button class="ibtn" onclick="goToStart()">▶ &nbsp;SHURU KARO</button>
+  <div class="vtag">v3.0 · COMPLETE EDITION</div>
+</div>
+
+<!-- PROFILE CREATE -->
+<div id="profileCreate" class="screen">
+  <div class="pc-body">
+    <div style="height:46px;"></div>
+    <div class="pc-title">Apna Profile Banao 👑</div>
+    <div class="pc-sub">Khelne se pehle apni pehchaan banao</div>
+    <div class="dborder"></div>
+    <div class="slbl">AVATAR CHUNEIN</div>
+    <div class="av-grid" id="avGrid"></div>
+    <div class="slbl">APNA NAAM</div>
+    <input class="inp" id="pcName" placeholder="Apna naam likhein..." maxlength="16">
+    <div class="slbl">ZABAAN</div>
+    <div class="lang-row">
+      <div class="lbtn sel" onclick="selLang(this,'urdu')">🇵🇰 Urdu</div>
+      <div class="lbtn" onclick="selLang(this,'hindi')">🇮🇳 Hindi</div>
+      <div class="lbtn" onclick="selLang(this,'english')">🌐 English</div>
+    </div>
+    <div class="slbl">AUDIO SETTINGS</div>
+    <div class="sbox">
+      <div class="sitem"><div class="sicon">🔊</div><div style="flex:1"><div class="slabel">Sound Effects</div><div class="ssubl">Paper shuffle, reveal sounds</div></div><div class="tg on" id="pc-sfx" onclick="tgl(this,'sfx')"><div class="tgk"></div></div></div>
+      <div class="sitem"><div class="sicon">🎙️</div><div style="flex:1"><div class="slabel">Voice Narrator</div><div class="ssubl">"Badshah saamne aaye!"</div></div><div class="tg on" id="pc-narr" onclick="tgl(this,'narr')"><div class="tgk"></div></div></div>
+      <div class="sitem"><div class="sicon">🎵</div><div style="flex:1"><div class="slabel">Background Music</div><div class="ssubl">Nostalgic desi tunes</div></div><div class="tg on" id="pc-bgm" onclick="tgl(this,'bgm')"><div class="tgk"></div></div></div>
+    </div>
+    <button class="bigbtn" onclick="saveProfile()">PROFILE BANAO ▶</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="screen">
+  <div class="h-header">
+    <div class="h-logo">👑 BWCS</div>
+    <div class="ppill" onclick="showScreen('profile')">
+      <div class="pav" id="homeAv">🧔</div>
+      <div><div class="pname" id="homeName">—</div><div class="prank" id="homeRank">⭐ Beginner</div></div>
+    </div>
+  </div>
+  <div class="h-hero">
+    <div class="cfan">
+      <div class="hcard"><div class="he">👑</div><div>BADSHAH</div></div>
+      <div class="hcard"><div class="he">🤝</div><div>WAZIR</div></div>
+      <div class="hcard"><div class="he">🦹</div><div>CHOR</div></div>
+      <div class="hcard"><div class="he">👮</div><div>SIPAHI</div></div>
+    </div>
+    <div class="htitle" id="homeGreet">Khush Amdeed!</div>
+    <div class="xplbl" id="xpLbl">0 / 500 XP</div>
+    <div class="xpwrap"><div class="xpfill" id="xpFill" style="width:0%"></div></div>
+  </div>
+  <div class="mgrid">
+    <button class="mbtn full" onclick="showScreen('setup')"><div class="mico">🎮</div><div><div class="mlbl">KHELO ABHI</div><div class="msub" style="color:rgba(0,0,0,.5);">Pass &amp; Play · Same Device</div></div></button>
+    <button class="mbtn" onclick="showScreen('onlineLobby')" style="position:relative;"><div class="mico" style="position:relative;">🌐<span class="odot" style="position:absolute;top:-3px;right:-3px;"></span></div><div class="mlbl">ONLINE</div><div class="msub">Global Rooms</div></button>
+    <button class="mbtn" onclick="showScreen('createRoom')"><div class="mico">🚪</div><div class="mlbl">ROOM BANAO</div><div class="msub">Private Game</div></button>
+    <button class="mbtn" onclick="showScreen('joinRoom')"><div class="mico">🔑</div><div class="mlbl">ROOM JOIN</div><div class="msub">Enter Code</div></button>
+    <button class="mbtn" onclick="showScreen('howtoplay')"><div class="mico">📖</div><div class="mlbl">RULES</div><div class="msub">How To Play</div></button>
+    <button class="mbtn" onclick="showScreen('leaderboard')"><div class="mico">🏆</div><div class="mlbl">RANKINGS</div><div class="msub">Hall of Fame</div></button>
+  </div>
+  <div class="bnav">
+    <div class="ni act" onclick="gotoHome()"><div class="ni-i">🏠</div><div class="ni-l">Home</div></div>
+    <div class="ni" onclick="showScreen('leaderboard')"><div class="ni-i">🏆</div><div class="ni-l">Ranks</div></div>
+    <div class="ni" onclick="showScreen('themes')"><div class="ni-i">🎨</div><div class="ni-l">Themes</div></div>
+    <div class="ni" onclick="showScreen('profile')"><div class="ni-i">👤</div><div class="ni-l">Profile</div></div>
+    <div class="ni" onclick="showScreen('settings')"><div class="ni-i">⚙️</div><div class="ni-l">Settings</div></div>
+  </div>
+</div>
+
+<!-- ONLINE LOBBY -->
+<div id="onlineLobby" class="screen">
+  <div class="shdr"><div class="bbtn" onclick="showScreen('home')">←</div><div class="stitle">Online Lobby</div><div style="display:flex;align-items:center;gap:5px;font-size:11px;color:#00E676;"><span class="odot"></span>Live</div></div>
+  <div class="obody">
+    <div class="sbanner"><div class="sdot"></div><div style="font-size:13px;color:var(--paper2);">Server connected · <span id="onlineCnt">1,247</span> players online 🌍</div></div>
+    <div class="ooption" onclick="showScreen('createRoom')"><div class="oo-ico">🚪</div><div><div class="oo-ttl">PRIVATE ROOM BANAO</div><div class="oo-dsc">Code banao · WhatsApp / link se invite karo</div></div><div style="font-size:20px;color:var(--blue-light);">›</div></div>
+    <div class="ooption" onclick="quickMatch()"><div class="oo-ico">⚡</div><div><div class="oo-ttl">QUICK MATCH</div><div class="oo-dsc">Auto-matchmaking · Duniya bhar ke players</div></div><div style="font-size:20px;color:var(--blue-light);">›</div></div>
+    <div class="ooption" onclick="showScreen('joinRoom')"><div class="oo-ico">🔑</div><div><div class="oo-ttl">CODE SE JOIN KARO</div><div class="oo-dsc">4-digit room code daalo</div></div><div style="font-size:20px;color:var(--blue-light);">›</div></div>
+    <div class="rlistbox">
+      <div class="rlbh"><div class="rlbt">🔓 PUBLIC ROOMS</div><div style="font-size:11px;color:var(--paper2);opacity:.6;" id="pubRoomCnt">Loading...</div></div>
+      <div id="pubRooms"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE ROOM -->
+<div id="createRoom" class="screen">
+  <div class="shdr"><div class="bbtn" onclick="showScreen('onlineLobby')">←</div><div class="stitle">Room Banao</div></div>
+  <div class="crbody">
+    <div class="codedisp">
+      <div class="codelbl">ROOM CODE</div>
+      <div class="codeval" id="roomCodeVal">—</div>
+      <button class="codecopy" onclick="copyCode()">📋 CODE COPY KARO</button>
+      <div class="sharerow">
+        <button class="codecopy" onclick="shareWA()">📲 WhatsApp</button>
+        <button class="codecopy" onclick="shareLink()">🔗 Link</button>
+      </div>
+    </div>
+    <div class="slbl">WAITING FOR PLAYERS</div>
+    <div class="wlist"><div class="wlh">👥 PLAYERS · <span id="wlCount">1/4</span></div><div id="wlPlayers"></div></div>
+    <div class="slbl">ROOM SETTINGS</div>
+    <div class="scorebox">
+      <div class="srow"><span style="font-size:13px;color:var(--paper2);">Max Players</span><div class="stepper"><div class="stbtn" onclick="chRoomMax(-1)">−</div><span class="rcnt" id="rmMax">4</span><div class="stbtn" onclick="chRoomMax(1)">+</div></div></div>
+      <div class="srow"><span style="font-size:13px;color:var(--paper2);">Rounds</span><div class="stepper"><div class="stbtn" onclick="chRoomRds(-1)">−</div><span class="rcnt" id="rmRds">5</span><div class="stbtn" onclick="chRoomRds(1)">+</div></div></div>
+    </div>
+    <button class="roomstartbtn" onclick="startRoomGame()">⚔️ GAME SHURU KARO</button>
+  </div>
+</div>
+
+<!-- JOIN ROOM -->
+<div id="joinRoom" class="screen">
+  <div class="shdr"><div class="bbtn" onclick="showScreen('onlineLobby')">←</div><div class="stitle">Room Join Karo</div></div>
+  <div class="jrbody">
+    <div class="centry">
+      <div class="centlbl">4-DIGIT CODE DAALO</div>
+      <div class="cboxes"><div class="cbox cur" id="cb0">_</div><div class="cbox" id="cb1">_</div><div class="cbox" id="cb2">_</div><div class="cbox" id="cb3">_</div></div>
+    </div>
+    <div class="ckbd">
+      <div class="kbtn" onclick="kb('1')">1</div><div class="kbtn" onclick="kb('2')">2</div><div class="kbtn" onclick="kb('3')">3</div>
+      <div class="kbtn" onclick="kb('4')">4</div><div class="kbtn" onclick="kb('5')">5</div><div class="kbtn" onclick="kb('6')">6</div>
+      <div class="kbtn" onclick="kb('7')">7</div><div class="kbtn" onclick="kb('8')">8</div><div class="kbtn" onclick="kb('9')">9</div>
+      <div class="kbtn kdel" onclick="kb('del')">⌫</div><div class="kbtn" onclick="kb('0')">0</div><div class="kbtn kdel" onclick="kb('clr')">✕</div>
+    </div>
+    <button class="jcbtn" id="jcBtn" onclick="confirmJoin()">🔑 JOIN KARO</button>
+    <div style="text-align:center;width:100%;"><div style="font-size:12px;color:var(--paper2);opacity:.45;margin-bottom:6px;">Ya haaal hi mein:</div><div id="recentRm"></div></div>
+  </div>
+</div>
+
+<!-- SETUP -->
+<div id="setup" class="screen">
+  <div class="shdr"><div class="bbtn" onclick="showScreen('home')">←</div><div class="stitle">Game Setup</div><div class="ssub">Pass &amp; Play</div></div>
+  <div class="setupbody">
+    <div class="slbl">KHILADI (MIN 4)</div>
+    <div id="playerList"></div>
+    <button class="addbtn" onclick="addPlayer()">＋ Khiladi Add Karo (max 8)</button>
+    <div class="slbl">GAME MODE</div>
+    <div class="mgrid2">
+      <div class="mcard sel" onclick="selMode(this,'classic')"><div class="mci">📜</div><div class="mcn">CLASSIC</div><div class="mcd">Original rules</div></div>
+      <div class="mcard" onclick="selMode(this,'party')"><div class="mci">🎉</div><div class="mcn">PARTY</div><div class="mcd">Double Chor!</div></div>
+      <div class="mcard" onclick="selMode(this,'family')"><div class="mci">👨‍👩‍👧‍👦</div><div class="mcn">FAMILY</div><div class="mcd">Casual fun</div></div>
+      <div class="mcard" onclick="selMode(this,'ranked')"><div class="mci">⚔️</div><div class="mcn">RANKED</div><div class="mcd">XP + Ranks</div></div>
+    </div>
+    <div class="slbl">ROUNDS</div>
+    <div class="rrow"><span style="flex:1;font-size:14px;color:var(--paper);">Number of Rounds</span><div class="stepper"><div class="stbtn" onclick="chRds(-1)">−</div><div class="rcnt" id="rdCount">5</div><div class="stbtn" onclick="chRds(1)">+</div></div></div>
+    <div class="slbl">POINTS SYSTEM</div>
+    <div class="scorebox">
+      <div class="srow"><span style="font-size:13px;color:var(--paper2);">👑 Badshah (Fixed)</span><span style="font-family:'Cinzel Decorative',serif;font-size:14px;color:var(--gold);">50</span></div>
+      <div class="srow"><span style="font-size:13px;color:var(--paper2);">🤝 Wazir (Correct)</span><span style="font-family:'Cinzel Decorative',serif;font-size:14px;color:var(--gold);">40</span></div>
+      <div class="srow"><span style="font-size:13px;color:var(--paper2);">👮 Sipahi (Caught)</span><span style="font-family:'Cinzel Decorative',serif;font-size:14px;color:var(--gold);">20</span></div>
+      <div class="srow"><span style="font-size:13px;color:var(--paper2);">🦹 Chor (Wazir Wrong)</span><span style="font-family:'Cinzel Decorative',serif;font-size:14px;color:var(--gold);">30</span></div>
+    </div>
+    <button class="bigbtn" onclick="startGame()">⚔️ &nbsp;GAME SHURU &nbsp;⚔️</button>
+  </div>
+</div>
+
+<!-- SHUFFLE -->
+<div id="shuffle" class="screen">
+  <div class="shuf-t">پرچیاں پھینکی جا رہی ہیں</div>
+  <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--paper2);opacity:.5;">Shuffling the papers...</div>
+  <div class="shuf-a"><div class="scard">?</div><div class="scard">?</div><div class="scard">?</div><div class="scard">?</div></div>
+  <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:var(--paper2);opacity:.8;" id="shufStat">Randomizing roles...</div>
+  <div class="sprogw"><div class="sprog" id="shufProg"></div></div>
+</div>
+
+<!-- REVEAL -->
+<div id="reveal" class="screen">
+  <div class="rpname" id="revPName">PLAYER 1</div>
+  <div class="rinst">Kaagaz HOLD karo apna role dekhne ke liye<br>🤫 Kisi ko mat dikhana!</div>
+  <div class="pwrap" id="paperWrap">
+    <div class="pouter" id="paperOuter">
+      <div class="pface pfront"><div class="pq">?</div><div class="plines"><div class="pl"></div><div class="pl"></div><div class="pl"></div></div><div class="hhint">HOLD TO REVEAL</div></div>
+      <div class="pface pback"><div class="rebig" id="revEmoji">👑</div><div class="rnbig" id="revRName">BADSHAH</div><div class="rurdu" id="revUrdu">بادشاہ</div><div class="rdesc" id="revDesc">Aap Badshah hain!</div></div>
+    </div>
+    <div class="hring"><svg viewBox="0 0 178 218"><circle cx="89" cy="109" r="82" id="holdCircle"/></svg></div>
+  </div>
+  <div class="rtimer"><div class="rtbar" id="revTBar"></div></div>
+  <div class="narrbox" id="narrBox" style="display:none;"><div class="narrtext" id="narrText"></div></div>
+  <div style="font-size:11px;color:var(--gold-dark);">Release = paper fold ho jaega</div>
+</div>
+
+<!-- PRIVACY OVERLAY -->
+<div id="privacyOverlay">
+  <div class="po-icon">🫣</div>
+  <div class="po-title">Agla khiladi tayar hai?</div>
+  <div class="po-sub">(Is the next player ready?)</div>
+  <div class="po-next" id="privNext">PLAYER 2</div>
+  <button class="passbtn" onclick="passToNext()">📱 PHONE PASS KARO →</button>
+</div>
+
+<!-- GUESS -->
+<div id="guess" class="screen">
+  <div class="shdr"><div class="bbtn" onclick="showToast('Round chal raha hai!')">⚠</div><div class="stitle">Wazir Ka Faisla</div><div class="ssub" id="guessRd">Round 1</div></div>
+  <div class="gbody">
+    <div class="gctx"><div style="font-size:34px;">🤝</div><div><div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);" id="wazirCtx">Wazir</div><div style="font-size:12px;color:var(--paper2);opacity:.7;">Sipahi ko pehchano! 👮</div></div></div>
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:var(--paper2);text-align:center;">Tumhare khayal mein <strong style="color:var(--gold);">Sipahi</strong> kaun hai?</div>
+    <div id="guessList"></div>
+    <button class="cfbtn" id="cfBtn" onclick="confirmGuess()">⚔️ FAISLA SUNA DO</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="screen">
+  <div class="shdr" style="border:none;padding-bottom:0;"><div style="flex:1"><div class="stitle" id="resRdLbl">Round 1 Result</div></div><div class="ssub" id="resLeft">4 left</div></div>
+  <div class="resbody">
+    <div class="rsbanner" id="resBanner"><div class="rverd" id="resVerdict">SAHI!</div><div style="font-size:40px;" id="resEmoji">🎉</div><div class="rdesc" id="resDesc"></div></div>
+    <div class="slbl">SAB KE ROLE</div>
+    <div class="rgrid" id="rolesGrid"></div>
+    <div class="slbl">SCOREBOARD</div>
+    <div class="sboard"><div class="sbh"><div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);">🏆 SCORE</div><div style="font-size:11px;color:var(--paper2);opacity:.6;" id="sbRd">Round 1/5</div></div><div id="scoreRows"></div></div>
+    <div class="slbl">REACTIONS</div>
+    <div class="reactrow">
+      <div class="rchip" onclick="react('😂 Haha!')">😂</div>
+      <div class="rchip" onclick="react('Tu Chor hai! 🦹')">🦹 Chor!</div>
+      <div class="rchip" onclick="react('Main Sipahi nahi! 👮')">👮 Nahi!</div>
+      <div class="rchip" onclick="react('👀 Mujhe shak tha!')">👀 Shak</div>
+      <div class="rchip" onclick="react('😱 Kya hua!')">😱 Kya!</div>
+    </div>
+    <div class="arow">
+      <button class="nxtbtn" id="nxtBtn" onclick="nextRound()">AGLA ROUND ▶</button>
+      <button class="endbtn" onclick="endGame()">END</button>
+    </div>
+  </div>
+</div>
+
+<!-- WINNER -->
+<div id="winner" class="screen">
+  <div class="wbody">
+    <div style="height:40px;"></div>
+    <div style="font-size:80px;animation:cpulse 1.5s ease-in-out infinite;">👑</div>
+    <div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--paper2);letter-spacing:3px;">IS GAME KA BADSHAH</div>
+    <div style="font-family:'Cinzel Decorative',serif;font-size:28px;color:var(--gold);text-shadow:0 0 30px var(--glow);" id="winName">—</div>
+    <div style="font-size:15px;color:var(--paper2);opacity:.7;" id="winScore">0 Points</div>
+    <div class="dborder" style="max-width:180px;"></div>
+    <div style="font-family:'Noto Nastaliq Urdu',serif;font-size:18px;color:var(--gold);direction:rtl;">مبارک ہو! 🎊</div>
+    <div style="width:100%;"><div class="slbl">FINAL SCORES</div><div class="sboard"><div class="sbh"><div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);">🏆 FINAL SCOREBOARD</div></div><div id="finalRows"></div></div></div>
+    <button class="bigbtn" onclick="showScreen('setup')">🔄 DOBARA KHELO</button>
+    <button style="background:transparent;border:none;color:var(--gold-dark);font-family:'Cinzel Decorative',serif;font-size:11px;cursor:pointer;padding:8px;" onclick="gotoHome()">← GHAR WAPAS</button>
+  </div>
+</div>
+
+<!-- HOW TO PLAY -->
+<div id="howtoplay" class="screen">
+  <div class="shdr"><div class="bbtn" onclick="showScreen('home')">←</div><div class="stitle">Kaise Khelein?</div></div>
+  <div class="htpbody">
+    <div class="rshow">
+      <div class="rolecard"><div style="font-size:28px;">👑</div><div style="font-family:'Cinzel Decorative',serif;font-size:10px;color:var(--gold);">BADSHAH</div><div style="font-family:'Noto Nastaliq Urdu',serif;font-size:12px;color:var(--paper2);direction:rtl;">بادشاہ</div><div style="font-size:10px;color:var(--paper2);opacity:.55;">Fixed: 50 pts</div></div>
+      <div class="rolecard"><div style="font-size:28px;">🤝</div><div style="font-family:'Cinzel Decorative',serif;font-size:10px;color:var(--gold);">WAZIR</div><div style="font-family:'Noto Nastaliq Urdu',serif;font-size:12px;color:var(--paper2);direction:rtl;">وزیر</div><div style="font-size:10px;color:var(--paper2);opacity:.55;">Correct: 40 pts</div></div>
+      <div class="rolecard"><div style="font-size:28px;">🦹</div><div style="font-family:'Cinzel Decorative',serif;font-size:10px;color:var(--gold);">CHOR</div><div style="font-family:'Noto Nastaliq Urdu',serif;font-size:12px;color:var(--paper2);direction:rtl;">چور</div><div style="font-size:10px;color:var(--paper2);opacity:.55;">Wazir wrong: 30 pts</div></div>
+      <div class="rolecard"><div style="font-size:28px;">👮</div><div style="font-family:'Cinzel Decorative',serif;font-size:10px;color:var(--gold);">SIPAHI</div><div style="font-family:'Noto Nastaliq Urdu',serif;font-size:12px;color:var(--paper2);direction:rtl;">سپاہی</div><div style="font-size:10px;color:var(--paper2);opacity:.55;">Caught: 20 pts</div></div>
+    </div>
+    <div class="dborder"></div>
+    <div class="htpc"><div class="htps">1</div><div><div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);margin-bottom:3px;">Papers Shuffle Hoti Hain</div><div style="font-size:13px;color:var(--paper2);opacity:.8;line-height:1.5;">4 papers shuffle hoti hain. Har khiladi ek paper uthata hai aur apna role chhupakar dekhta hai.</div></div></div>
+    <div class="htpc"><div class="htps">2</div><div><div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);margin-bottom:3px;">Badshah Saamne Aata Hai</div><div style="font-size:13px;color:var(--paper2);opacity:.8;line-height:1.5;">Badshah khud ko zahir karta hai aur 50 fixed points leta hai.</div></div></div>
+    <div class="htpc"><div class="htps">3</div><div><div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);margin-bottom:3px;">Wazir Andaaza Lagata Hai</div><div style="font-size:13px;color:var(--paper2);opacity:.8;line-height:1.5;">Wazir baaqi khiladiyon mein se Sipahi ko pehchanta hai. Galat guess = Chor ko faida!</div></div></div>
+    <div class="htpc"><div class="htps">4</div><div><div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);margin-bottom:3px;">Points Milte Hain</div><div style="font-size:13px;color:var(--paper2);opacity:.8;line-height:1.5;">✅ Sahi: Wazir 40 + Sipahi 20<br>❌ Galat: Chor 30, Wazir 0</div></div></div>
+    <div class="htpc"><div class="htps">5</div><div><div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);margin-bottom:3px;">Kai Rounds</div><div style="font-size:13px;color:var(--paper2);opacity:.8;line-height:1.5;">Kai rounds khelein. Sabse zyada total points = Badshah! 👑</div></div></div>
+    <button class="bigbtn" onclick="showScreen('setup')">KHELO ABHI →</button>
+  </div>
+</div>
+
+<!-- LEADERBOARD -->
+<div id="leaderboard" class="screen">
+  <div class="shdr"><div class="bbtn" onclick="showScreen('home')">←</div><div class="stitle">Hall of Fame</div><div style="display:flex;align-items:center;gap:4px;font-size:11px;color:#00E676;"><span class="odot"></span>Live</div></div>
+  <div class="lbbody">
+    <div class="podium" id="podium"></div>
+    <div class="dborder"></div>
+    <div class="slbl">ALL TIME RANKINGS</div>
+    <div id="lbRows"></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="gotoHome()"><div class="ni-i">🏠</div><div class="ni-l">Home</div></div>
+    <div class="ni act"><div class="ni-i">🏆</div><div class="ni-l">Ranks</div></div>
+    <div class="ni" onclick="showScreen('themes')"><div class="ni-i">🎨</div><div class="ni-l">Themes</div></div>
+    <div class="ni" onclick="showScreen('profile')"><div class="ni-i">👤</div><div class="ni-l">Profile</div></div>
+    <div class="ni" onclick="showScreen('settings')"><div class="ni-i">⚙️</div><div class="ni-l">Settings</div></div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="screen">
+  <div class="shdr"><div class="bbtn" onclick="showScreen('home')">←</div><div class="stitle">Mera Profile</div><button style="background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:8px;padding:6px 12px;color:var(--gold);font-size:11px;cursor:pointer;font-family:'Cinzel Decorative',serif;" onclick="showScreen('profileCreate')">EDIT</button></div>
+  <div class="pbody">
+    <div class="phero">
+      <div class="phav" id="profAv">🧔</div>
+      <div class="phname" id="profName">—</div>
+      <div class="phrank" id="profRank">⭐ Beginner · 0 XP</div>
+      <div class="dborder" style="width:80%;"></div>
+      <div style="font-family:'Noto Nastaliq Urdu',serif;font-size:12px;color:var(--gold-dark);direction:rtl;" id="profLang">زبان: اردو</div>
+    </div>
+    <div class="slbl">STATS</div>
+    <div class="statgrid">
+      <div class="statbox"><div class="statval" id="stGames">0</div><div class="statlbl">GAMES</div></div>
+      <div class="statbox"><div class="statval" id="stWins">0</div><div class="statlbl">WINS</div></div>
+      <div class="statbox"><div class="statval" id="stXP">0</div><div class="statlbl">TOTAL XP</div></div>
+    </div>
+    <div class="slbl">RANK ROAD</div>
+    <div class="rankroad"><div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);margin-bottom:10px;">🏅 Aapka Rank Safar</div><div id="rankRoad"></div></div>
+    <div class="slbl">ACHIEVEMENTS</div>
+    <div class="achgrid" id="achGrid"></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="gotoHome()"><div class="ni-i">🏠</div><div class="ni-l">Home</div></div>
+    <div class="ni" onclick="showScreen('leaderboard')"><div class="ni-i">🏆</div><div class="ni-l">Ranks</div></div>
+    <div class="ni" onclick="showScreen('themes')"><div class="ni-i">🎨</div><div class="ni-l">Themes</div></div>
+    <div class="ni act"><div class="ni-i">👤</div><div class="ni-l">Profile</div></div>
+    <div class="ni" onclick="showScreen('settings')"><div class="ni-i">⚙️</div><div class="ni-l">Settings</div></div>
+  </div>
+</div>
+
+<!-- THEMES -->
+<div id="themes" class="screen">
+  <div class="shdr"><div class="bbtn" onclick="showScreen('home')">←</div><div class="stitle">Themes</div><div class="ssub">Nastalja waapas aao!</div></div>
+  <div class="thbody" id="thBody"></div>
+  <div class="bnav">
+    <div class="ni" onclick="gotoHome()"><div class="ni-i">🏠</div><div class="ni-l">Home</div></div>
+    <div class="ni" onclick="showScreen('leaderboard')"><div class="ni-i">🏆</div><div class="ni-l">Ranks</div></div>
+    <div class="ni act"><div class="ni-i">🎨</div><div class="ni-l">Themes</div></div>
+    <div class="ni" onclick="showScreen('profile')"><div class="ni-i">👤</div><div class="ni-l">Profile</div></div>
+    <div class="ni" onclick="showScreen('settings')"><div class="ni-i">⚙️</div><div class="ni-l">Settings</div></div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="screen">
+  <div class="shdr"><div class="bbtn" onclick="showScreen('home')">←</div><div class="stitle">Settings</div></div>
+  <div class="setbody">
+    <div class="slbl">AUDIO</div>
+    <div class="sbox">
+      <div class="sitem"><div class="sicon">🔊</div><div style="flex:1"><div class="slabel">Sound Effects</div><div class="ssubl">Paper shuffle, reveal, win sounds</div></div><div class="tg on" id="st-sfx" onclick="tgl(this,'sfx')"><div class="tgk"></div></div></div>
+      <div class="sitem"><div class="sicon">🎙️</div><div style="flex:1"><div class="slabel">Voice Narrator</div><div class="ssubl">"Badshah saamne aaye!"</div></div><div class="tg on" id="st-narr" onclick="tgl(this,'narr')"><div class="tgk"></div></div></div>
+      <div class="sitem"><div class="sicon">🎵</div><div style="flex:1"><div class="slabel">Background Music</div><div class="ssubl">Desi nostalgic tunes</div></div><div class="tg on" id="st-bgm" onclick="tgl(this,'bgm')"><div class="tgk"></div></div></div>
+    </div>
+    <div class="slbl">GAMEPLAY</div>
+    <div class="sbox">
+      <div class="sitem"><div class="sicon">🫣</div><div style="flex:1"><div class="slabel">Anti-Peek Mode</div><div class="ssubl">Privacy overlay between turns</div></div><div class="tg on" id="st-peek" onclick="tgl(this,'peek')"><div class="tgk"></div></div></div>
+      <div class="sitem"><div class="sicon">✨</div><div style="flex:1"><div class="slabel">Animations</div><div class="ssubl">Cinematic effects</div></div><div class="tg on" id="st-anim" onclick="tgl(this,'anim')"><div class="tgk"></div></div></div>
+    </div>
+    <div class="slbl">ACCOUNT</div>
+    <div class="sbox">
+      <div class="sitem" onclick="showScreen('profileCreate')" style="cursor:pointer;"><div class="sicon">👤</div><div style="flex:1"><div class="slabel">Edit Profile</div><div class="ssubl">Naam, avatar badlo</div></div><div style="font-size:18px;color:var(--gold-dark);">›</div></div>
+      <div class="sitem" onclick="resetData()" style="cursor:pointer;"><div class="sicon">🗑️</div><div style="flex:1"><div class="slabel">Reset Progress</div><div class="ssubl">Sab data delete karo</div></div><div style="font-size:18px;color:var(--red-light);">›</div></div>
+    </div>
+    <div class="slbl">SHARE</div>
+    <div class="sbox">
+      <div class="sitem" onclick="shareApp()" style="cursor:pointer;"><div class="sicon">📲</div><div style="flex:1"><div class="slabel">Doston Ko Share Karo</div><div class="ssubl">WhatsApp / Instagram</div></div><div style="font-size:18px;color:var(--gold-dark);">›</div></div>
+    </div>
+    <div class="slbl" style="text-align:center;display:block;">v3.0 · Complete Edition · Made with ❤️</div>
+  </div>
+</div>
+
+<!-- CINEMATIC -->
+<div id="cinematic"><div class="cem" id="cinEmo">👑</div><div class="ctxt" id="cinTxt">BADSHAH!</div><div class="csub" id="cinSub"></div></div>
+
+<script>
+// ════════════════════════════════
+// DATA
+// ════════════════════════════════
+const AVS=['🧔','👩','👦','👧','🧕','👱','🧓','👴','🧒','👲'];
+const ROLES={
+  BADSHAH:{e:'👑',u:'بادشاہ',pts:50,nu:'Badshah saamne aaye!',ne:'The King reveals himself!'},
+  WAZIR:  {e:'🤝',u:'وزیر',  pts:40,nu:'Wazir Sipahi ko pehchane!',ne:'Wazir must find the Sipahi!'},
+  CHOR:   {e:'🦹',u:'چور',   pts:30,nu:'Chor chhupta raha!',ne:'The Thief hides!'},
+  SIPAHI: {e:'👮',u:'سپاہی', pts:20,nu:'Sipahi ke liye ek mauka!',ne:'The Police awaits!'},
+};
+const RANKS=[
+  {n:'Beginner',i:'🌱',min:0,max:499},
+  {n:'Khiladi', i:'⭐',min:500,max:1499},
+  {n:'Sipahi',  i:'🥉',min:1500,max:2999},
+  {n:'Wazir',   i:'🥈',min:3000,max:5999},
+  {n:'Gold Wazir',i:'🥇',min:6000,max:9999},
+  {n:'Diamond', i:'💎',min:10000,max:19999},
+  {n:'Royal Wazir',i:'🎖️',min:20000,max:39999},
+  {n:'Badshah', i:'👑',min:40000,max:Infinity},
+];
+const THEMES=[
+  {id:'classic',n:'Classic Paper',d:'Original warm paper vibes',i:'📜',bg:'#1A0800',free:true},
+  {id:'chai',n:'Chai Dhaba',d:'Street chai shop ambience',i:'☕',bg:'#1a0d00',free:true},
+  {id:'school',n:'School Kamra',d:'90s classroom nostalgia',i:'🏫',bg:'#0a1a0a',free:false},
+  {id:'rooftop',n:'Rooftop Raat',d:'Summer nights on rooftop',i:'🌙',bg:'#050520',free:false},
+  {id:'hostel',n:'Hostel Life',d:'Hostel room memories',i:'🛏️',bg:'#1a1200',free:false},
+  {id:'eid',n:'Eid Ki Raat',d:'Family on Eid night',i:'🌙',bg:'#0d1a0d',free:false},
+  {id:'wedding',n:'Shaadi Wala',d:'Wedding hall festivities',i:'💍',bg:'#1a001a',free:false},
+  {id:'village',n:'Gaon Ki Shaam',d:'Village courtyard evenings',i:'🌾',bg:'#0d1a00',free:false},
+];
+const ACHS=[
+  {id:'fw',i:'🏆',n:'Pehli Jeet',d:'Win your first game',req:1,s:'wins'},
+  {id:'b5',i:'👑',n:'5 Baar Badshah',d:'Get Badshah 5 times',req:5,s:'badshah'},
+  {id:'wc10',i:'🤝',n:'Shrewd Wazir',d:'Correct guess 10 times',req:10,s:'correct'},
+  {id:'g20',i:'🎮',n:'Addict',d:'Play 20 games',req:20,s:'games'},
+  {id:'ce5',i:'🦹',n:'Chor Chor',d:'Escape 5 times as Chor',req:5,s:'chor_esc'},
+  {id:'sh',i:'📲',n:'Social Star',d:'Share the game',req:1,s:'shared'},
+];
+// Leaderboard: sirf real players — server se aata hai
+const LBD=[];
+
+let APP={
+  profile:null,
+  set:{sfx:true,narr:true,bgm:true,peek:true,anim:true},
+  stats:{games:0,wins:0,xp:0,badshah:0,correct:0,chor_esc:0,shared:0},
+  theme:'classic',
+  g:{players:[],roles:[],scores:{},deltas:{},rounds:5,cur:1,mode:'classic',wi:-1,si:-1,ci:-1,bi:-1,sel:null},
+  rev:{idx:0,hiv:null,tiv:null,prog:0,shown:false},
+  rm:{code:'',max:4,rounds:5,wpl:[]},
+  jc:'',
+};
+
+// ════════════════════════════════
+// AUDIO
+// ════════════════════════════════
+let actx=null;
+function getCtx(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx;}
+function tone(f,t,d,v=0.3,delay=0){
+  if(!APP.set.sfx)return;
+  try{const c=getCtx(),o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);o.type=t;o.frequency.value=f;
+  g.gain.setValueAtTime(v,c.currentTime+delay);
+  g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+delay+d);
+  o.start(c.currentTime+delay);o.stop(c.currentTime+delay+d);}catch(e){}}
+function noise(d,v=0.15){
+  if(!APP.set.sfx)return;
+  try{const c=getCtx(),b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),da=b.getChannelData(0);
+  for(let i=0;i<da.length;i++)da[i]=(Math.random()*2-1)*.3;
+  const s=c.createBufferSource(),g=c.createGain();
+  s.buffer=b;s.connect(g);g.connect(c.destination);
+  g.gain.setValueAtTime(v,c.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+d);
+  s.start();s.stop(c.currentTime+d);}catch(e){}}
+const SFX={
+  shuffle:()=>{for(let i=0;i<8;i++)noise(.06+Math.random()*.04,.08+Math.random()*.08);},
+  open:()=>{noise(.12,.12);tone(440,'sine',.3,.15,.08);tone(550,'sine',.25,.1,.15);},
+  badshah:()=>{[261,329,392,523].forEach((f,i)=>tone(f,'sine',.3,.25,i*.15));},
+  ok:()=>{tone(523,'sine',.15,.25);tone(659,'sine',.15,.25,.15);tone(784,'sine',.4,.3,.3);},
+  ng:()=>{tone(300,'sawtooth',.15,.2);tone(220,'sawtooth',.3,.25,.18);},
+  click:()=>tone(800,'square',.05,.08),
+  win:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,'sine',.3,.25,i*.12));},
+  tick:()=>tone(1200,'square',.03,.06),
+};
+function narrate(role){
+  if(!APP.set.narr)return;
+  const d=ROLES[role];const lang=APP.profile?.lang||'urdu';
+  const txt=lang==='english'?d.ne:d.nu;
+  if('speechSynthesis' in window){
+    const u=new SpeechSynthesisUtterance(txt);
+    u.lang=lang==='english'?'en-US':'ur-PK';u.rate=.85;u.pitch=1.1;u.volume=.9;
+    speechSynthesis.speak(u);
+  }
+}
+
+// ════════════════════════════════
+// PARTICLES
+// ════════════════════════════════
+function initPts(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<22;i++){
+    const p=document.createElement('div');p.className='pt';
+    p.style.cssText=`left:${Math.random()*100}%;width:${2+Math.random()*4}px;height:${2+Math.random()*4}px;animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*12}s;`;
+    c.appendChild(p);
+  }
+}
+function initFP(){
+  const intro=document.getElementById('intro');
+  ['بادشاہ','وزیر','چور','سپاہی','BADSHAH','WAZIR'].forEach(lbl=>{
+    const el=document.createElement('div');el.className='fp';el.textContent=lbl;
+    el.style.cssText=`width:58px;height:74px;left:${5+Math.random()*85}%;animation-duration:${10+Math.random()*14}s;animation-delay:${Math.random()*12}s;`;
+    intro.appendChild(el);
+  });
+}
+
+// ════════════════════════════════
+// SCREEN
+// ════════════════════════════════
+function showScreen(id){
+  SFX.click();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='leaderboard')buildLB();
+  if(id==='profile')buildProfile();
+  if(id==='themes')buildThemes();
+  if(id==='createRoom')initCR();
+  if(id==='onlineLobby')initOL();
+  if(id==='joinRoom'){buildRecentRm();joinCodeStr='';}
+}
+function gotoHome(){
+  updateHomeUI();
+  showScreen('home');
+}
+
+// ════════════════════════════════
+// INTRO / PROFILE
+// ════════════════════════════════
+function goToStart(){
+  SFX.click();
+  const sp=localStorage.getItem('bwcs_p');
+  const ss=localStorage.getItem('bwcs_s');
+  if(sp){APP.profile=JSON.parse(sp);if(ss)APP.stats=JSON.parse(ss);updateHomeUI();showScreen('home');}
+  else{buildAvGrid();showScreen('profileCreate');}
+}
+function buildAvGrid(){
+  const g=document.getElementById('avGrid');g.innerHTML='';
+  AVS.forEach((av,i)=>{
+    const el=document.createElement('div');el.className='av-opt'+(i===0?' sel':'');
+    el.textContent=av;el.dataset.av=av;
+    el.onclick=()=>{document.querySelectorAll('.av-opt').forEach(a=>a.classList.remove('sel'));el.classList.add('sel');SFX.click();};
+    g.appendChild(el);
+  });
+}
+function selLang(el,lang){
+  document.querySelectorAll('.lbtn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');if(!APP.profile)APP.profile={};APP.profile.lang=lang;SFX.click();
+}
+function saveProfile(){
+  const name=document.getElementById('pcName').value.trim();
+  if(!name){showToast('Apna naam daalna zaroori hai!');return;}
+  const av=document.querySelector('.av-opt.sel');
+  APP.profile={name,avatar:av?av.dataset.av:'🧔',lang:APP.profile?.lang||'urdu',created:Date.now()};
+  localStorage.setItem('bwcs_p',JSON.stringify(APP.profile));
+  localStorage.setItem('bwcs_s',JSON.stringify(APP.stats));
+  bcastToAdmin('profile_created',{profile:APP.profile,stats:APP.stats});
+  SFX.ok();
+  showCin('👑','Swaagat Hai!',`${name}, game mein khush aamdeed!`,()=>{updateHomeUI();showScreen('home');},2000);
+}
+function updateHomeUI(){
+  if(!APP.profile)return;
+  document.getElementById('homeAv').textContent=APP.profile.avatar;
+  document.getElementById('homeName').textContent=APP.profile.name;
+  const rk=getRank(APP.stats.xp);
+  document.getElementById('homeRank').textContent=`${rk.i} ${rk.n}`;
+  document.getElementById('homeGreet').textContent=`${greet()}, ${APP.profile.name}!`;
+  const pct=rk.max===Infinity?100:Math.min(100,((APP.stats.xp-rk.min)/(rk.max-rk.min+1))*100);
+  document.getElementById('xpFill').style.width=pct+'%';
+  document.getElementById('xpLbl').textContent=`${APP.stats.xp} XP · ${rk.i} ${rk.n}`;
+}
+function greet(){const h=new Date().getHours();const l=APP.profile?.lang||'urdu';if(l==='english')return h<12?'Good Morning':h<17?'Good Afternoon':'Good Evening';return h<12?'Subah Bakhair':h<17?'Dopahar Mubarak':'Shaam Bakhair';}
+function getRank(xp){return RANKS.find(r=>xp>=r.min&&xp<=r.max)||RANKS[0];}
+
+// ════════════════════════════════
+// TOGGLE
+// ════════════════════════════════
+function tgl(el,key){
+  const on=el.classList.toggle('on');el.classList.toggle('off',!on);APP.set[key]=on;SFX.click();
+  // sync all toggles for same key
+  document.querySelectorAll(`[id*="${key}"]`).forEach(t=>{if(t.classList.contains('tg')){if(on){t.classList.add('on');t.classList.remove('off');}else{t.classList.remove('on');t.classList.add('off');}}});
+}
+
+// ════════════════════════════════
+// ONLINE LOBBY
+// ════════════════════════════════
+function initOL(){
+  // Real count from server
+  const cnt = document.getElementById('onlineCnt');
+  if(SOCK_CONNECTED){
+    SOCK.emit('admin_ping'); // reuse to get stats
+    if(cnt) cnt.textContent = '...';
+  } else {
+    if(cnt) cnt.textContent = '—';
+  }
+  buildPubRooms();
+}
+function buildPubRooms(){
+  const c=document.getElementById('pubRooms');if(!c)return;
+  if(APP.serverRooms && APP.serverRooms.length>0){
+    buildServerRooms(APP.serverRooms);
+  } else {
+    c.innerHTML='<div style="padding:24px;text-align:center;opacity:.45;font-size:13px;color:var(--paper2);">Abhi koi room nahi — pehle ek banao! 👑</div>';
+    const cnt=document.getElementById('pubRoomCnt');if(cnt)cnt.textContent='0 rooms';
+  }
+}
+function quickMatch(){
+  if(!SOCK_CONNECTED){showToast('Server se connected nahi! Pehle server start karo.');return;}
+  showToast('⚡ Rooms dhoondh raha hai...');
+  const rooms=APP.serverRooms||[];
+  if(rooms.length>0){
+    joinServerRoom(rooms[0].code);
+  } else {
+    showToast('Koi room available nahi — apna room banao!');
+  }
+}
+
+// ════════════════════════════════
+// CREATE ROOM
+// ════════════════════════════════
+function initCR(){
+  if(!SOCK_CONNECTED){
+    showToast('Server se connected nahi! Server start karo pehle.');
+    // Show offline message in waiting list
+    const c=document.getElementById('wlPlayers');
+    if(c) c.innerHTML='<div style="padding:20px;text-align:center;opacity:.4;font-size:13px;">Server se connect ho kar room banao</div>';
+    return;
+  }
+  // Create room on server
+  createServerRoom();
+}
+function buildWL(){
+  // Now handled by server via buildWLFromServer
+  const p=APP.profile||{name:'Host',avatar:'🧔'};
+  const c=document.getElementById('wlPlayers');if(!c)return;
+  c.innerHTML=`<div class="witem"><div class="wav">${p.avatar}</div><div style="flex:1;font-size:14px;color:var(--paper);">${p.name} (Aap)</div><div class="wbadge host">👑 HOST</div></div>`;
+  document.getElementById('wlCount').textContent='1/'+APP.rm.max;
+}
+function renderWL(){buildWL();}
+function chRoomMax(d){APP.rm.max=Math.max(4,Math.min(8,APP.rm.max+d));document.getElementById('rmMax').textContent=APP.rm.max;SFX.click();}
+function chRoomRds(d){APP.rm.rounds=Math.max(1,Math.min(20,APP.rm.rounds+d));document.getElementById('rmRds').textContent=APP.rm.rounds;SFX.click();}
+function copyCode(){navigator.clipboard?.writeText(`Join my BWCS room! Code: ${APP.rm.code}`).catch(()=>{});showToast(`Code ${APP.rm.code} copied! 📋`);}
+function shareWA(){const t=encodeURIComponent(`Aaoo Badshah Wazir Chor Sipahi khelein! 👑\nRoom Code: ${APP.rm.code}`);window.open(`https://wa.me/?text=${t}`,'_blank');APP.stats.shared++;saveS();}
+function shareLink(){navigator.clipboard?.writeText(`badshahwazir.game/join?code=${APP.rm.code}`).catch(()=>{});showToast('Link copied! 🔗');}
+function startRoomGame(){
+  if(!SOCK_CONNECTED){showToast('Server se connected nahi!');return;}
+  startRoomGameServer();
+}
+
+// ════════════════════════════════
+// JOIN ROOM
+// ════════════════════════════════
+let joinCodeStr='';
+function kb(k){
+  SFX.click();
+  if(k==='del')joinCodeStr=joinCodeStr.slice(0,-1);
+  else if(k==='clr')joinCodeStr='';
+  else if(joinCodeStr.length<4)joinCodeStr+=k;
+  for(let i=0;i<4;i++){const b=document.getElementById('cb'+i);if(!b)continue;b.textContent=joinCodeStr[i]||'_';b.className='cbox'+(i===joinCodeStr.length?' cur':joinCodeStr[i]?' fil':'');}
+  const btn=document.getElementById('jcBtn');if(btn)btn.className='jcbtn'+(joinCodeStr.length===4?' rdy':'');
+}
+function confirmJoin(){
+  if(joinCodeStr.length<4){showToast('4-digit code daalo!');return;}
+  if(!SOCK_CONNECTED){showToast('Server se connected nahi!');return;}
+  SFX.shuffle();
+  showCin('🔑','ROOM DHOONDH RAHA HAI...',`Code: ${joinCodeStr}`,()=>{
+    joinServerRoom(joinCodeStr);
+    joinCodeStr='';
+  },1800);
+}
+function buildRecentRm(){
+  const c=document.getElementById('recentRm');if(!c)return;
+  c.innerHTML=APP.rm.code?`<div style="display:inline-block;padding:8px 16px;background:rgba(45,21,0,.7);border:1px solid rgba(201,168,76,.2);border-radius:8px;cursor:pointer;font-size:13px;color:var(--paper2);" onclick="fillCode('${APP.rm.code}')">🚪 ${APP.rm.code} (My Room)</div>`:'';
+}
+function fillCode(c){joinCodeStr=c;kb('x');}
+
+// ════════════════════════════════
+// SETUP
+// ════════════════════════════════
+function initDefaultPlayers(){
+  if(APP.g.players.length===0){
+    const nm=APP.profile?.name||'Player 1',av=APP.profile?.avatar||'🧔';
+    APP.g.players=[{name:nm,avatar:av},{name:'Player 2',avatar:'👩'},{name:'Player 3',avatar:'👦'},{name:'Player 4',avatar:'👧'}];
+  }
+}
+function renderPL(){
+  const list=document.getElementById('playerList');if(!list)return;list.innerHTML='';
+  APP.g.players.forEach((p,i)=>{
+    const row=document.createElement('div');row.className='prow';
+    row.innerHTML=`<div class="pnum">${AVS[i%AVS.length]}</div><input class="pinp" value="${p.name}" placeholder="Player ${i+1}" oninput="APP.g.players[${i}].name=this.value"><div class="rmbtn" onclick="rmPlayer(${i})">✕</div>`;
+    list.appendChild(row);
+  });
+}
+function addPlayer(){if(APP.g.players.length>=8){showToast('Maximum 8 players!');return;}APP.g.players.push({name:'Player '+(APP.g.players.length+1),avatar:AVS[APP.g.players.length%AVS.length]});renderPL();SFX.click();}
+function rmPlayer(i){if(APP.g.players.length<=4){showToast('Minimum 4 players!');return;}APP.g.players.splice(i,1);renderPL();SFX.click();}
+function selMode(el,m){document.querySelectorAll('.mcard').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');APP.g.mode=m;SFX.click();}
+function chRds(d){APP.g.rounds=Math.max(1,Math.min(20,APP.g.rounds+d));document.getElementById('rdCount').textContent=APP.g.rounds;SFX.click();}
+
+// ════════════════════════════════
+// GAME
+// ════════════════════════════════
+function startGame(){
+  if(APP.g.players.some(p=>!p.name.trim())){showToast('Sab players ke naam daalo!');return;}
+  const n=APP.g.players.length;
+  let pool=['BADSHAH','WAZIR','CHOR','SIPAHI'];
+  if(APP.g.mode==='party')pool.push('CHOR');
+  while(pool.length<n)pool.push(Math.random()>.5?'CHOR':'SIPAHI');
+  pool=pool.slice(0,n);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  APP.g.roles=pool;APP.g.wi=pool.indexOf('WAZIR');APP.g.si=pool.indexOf('SIPAHI');APP.g.ci=pool.indexOf('CHOR');APP.g.bi=pool.indexOf('BADSHAH');
+  APP.g.cur=1;APP.g.players.forEach(p=>{if(!(p.name in APP.g.scores))APP.g.scores[p.name]=0;});
+  APP.rev.idx=0;showScreen('shuffle');animShuffle();
+  bcastToAdmin('game_start',{players:APP.g.players,rounds:APP.g.rounds,mode:APP.g.mode,profile:APP.profile});
+}
+function animShuffle(){
+  SFX.shuffle();
+  const msgs=['Randomizing roles...','پرچیاں ملا رہے ہیں...','Mixing papers...','Almost ready...','🤫 Secrets assigned...'];
+  let pct=0,mi=0;
+  const prog=document.getElementById('shufProg'),stat=document.getElementById('shufStat');
+  const iv=setInterval(()=>{
+    pct=Math.min(100,pct+1.5);prog.style.width=pct+'%';
+    if(pct%25===0&&mi<msgs.length){stat.textContent=msgs[mi++];SFX.shuffle();}
+    if(pct>=100){clearInterval(iv);setTimeout(startRevPhase,400);}
+  },30);
+}
+
+// ════════════════════════════════
+// REVEAL
+// ════════════════════════════════
+function startRevPhase(){APP.rev.idx=0;showRevFor(0);}
+function showRevFor(idx){
+  const p=APP.g.players[idx],role=APP.g.roles[idx],info=ROLES[role];
+  document.getElementById('revPName').textContent=p.name.toUpperCase()+"'S TURN";
+  document.getElementById('revEmoji').textContent=info.e;
+  document.getElementById('revRName').textContent=role;
+  document.getElementById('revUrdu').textContent=info.u;
+  document.getElementById('revDesc').textContent=role==='BADSHAH'?'Aap Badshah hain! Sabse pehle zahir ho.':role==='WAZIR'?'Aap Wazir hain! Sipahi ko dhoondho.':role==='CHOR'?'Aap Chor hain! Chhupo!':'Aap Sipahi hain! Wazir ko guide karo.';
+  const nb=document.getElementById('narrBox'),nt=document.getElementById('narrText');
+  if(APP.set.narr){nb.style.display='block';nt.textContent=(APP.profile?.lang||'urdu')==='english'?info.ne:info.nu;}else{nb.style.display='none';}
+  document.getElementById('paperOuter').style.transform='rotateY(0deg)';
+  document.getElementById('holdCircle').style.strokeDashoffset='630';
+  document.getElementById('revTBar').style.width='100%';
+  APP.rev.shown=false;APP.rev.prog=0;
+  if(APP.rev.hiv){clearInterval(APP.rev.hiv);APP.rev.hiv=null;}
+  if(APP.rev.tiv){clearInterval(APP.rev.tiv);APP.rev.tiv=null;}
+  showScreen('reveal');setupHold(idx);
+}
+function setupHold(pidx){
+  APP.rev.idx=pidx;
+  const old=document.getElementById('paperWrap'),fresh=old.cloneNode(true);old.parentNode.replaceChild(fresh,old);
+  const circle=document.getElementById('holdCircle'),tbar=document.getElementById('revTBar'),outer=document.getElementById('paperOuter');
+  function startH(e){
+    e.preventDefault();if(APP.rev.shown||APP.rev.hiv)return;
+    APP.rev.hiv=setInterval(()=>{
+      APP.rev.prog=Math.min(100,APP.rev.prog+2.5);
+      circle.style.strokeDashoffset=630-(APP.rev.prog/100)*630;SFX.tick();
+      if(APP.rev.prog>=100&&!APP.rev.shown){
+        APP.rev.shown=true;clearInterval(APP.rev.hiv);APP.rev.hiv=null;
+        outer.style.transform='rotateY(180deg)';SFX.open();narrate(APP.g.roles[pidx]);
+        if(APP.g.roles[pidx]==='BADSHAH')SFX.badshah();
+        let t=100;APP.rev.tiv=setInterval(()=>{
+          t-=2;tbar.style.width=t+'%';
+          if(t<=0){clearInterval(APP.rev.tiv);APP.rev.tiv=null;outer.style.transform='rotateY(0deg)';tbar.style.width='100%';APP.rev.shown=false;APP.rev.prog=0;circle.style.strokeDashoffset='630';setTimeout(()=>showPriv(pidx),350);}
+        },50);
+      }
+    },28);
+  }
+  function endH(e){e.preventDefault();if(APP.rev.hiv){clearInterval(APP.rev.hiv);APP.rev.hiv=null;}if(!APP.rev.shown){APP.rev.prog=0;circle.style.strokeDashoffset='630';outer.style.transform='rotateY(0deg)';}}
+  const pw=document.getElementById('paperWrap');
+  pw.addEventListener('mousedown',startH);pw.addEventListener('touchstart',startH,{passive:false});
+  pw.addEventListener('mouseup',endH);pw.addEventListener('mouseleave',endH);pw.addEventListener('touchend',endH);pw.addEventListener('touchcancel',endH);
+}
+function showPriv(pidx){
+  APP.rev.idx=pidx;const ni=pidx+1;
+  if(ni>=APP.g.players.length){startWazirGuess();return;}
+  document.getElementById('privNext').textContent=APP.g.players[ni].name.toUpperCase();
+  document.getElementById('privacyOverlay').style.display='flex';
+}
+function passToNext(){
+  document.getElementById('privacyOverlay').style.display='none';SFX.click();
+  const ni=APP.rev.idx+1;
+  if(ni>=APP.g.players.length)startWazirGuess();else showRevFor(ni);
+}
+
+// ════════════════════════════════
+// WAZIR GUESS
+// ════════════════════════════════
+function startWazirGuess(){
+  const wazir=APP.g.players[APP.g.wi];
+  showCin('🤝','WAZIR KA WAQT!',`${wazir.name} Sipahi ko pehchane!`,()=>{
+    document.getElementById('wazirCtx').textContent=`${wazir.name} = WAZIR`;
+    document.getElementById('guessRd').textContent=`Round ${APP.g.cur}`;
+    APP.g.sel=null;document.getElementById('cfBtn').classList.remove('rdy');
+    buildGuessList();showScreen('guess');
+  },2200);SFX.open();
+}
+function buildGuessList(){
+  const list=document.getElementById('guessList');list.innerHTML='';
+  APP.g.players.forEach((p,i)=>{
+    if(i===APP.g.wi)return;
+    const row=document.createElement('div');row.className='gplayer';
+    row.innerHTML=`<div class="gav">${AVS[i%AVS.length]}</div><div style="flex:1;font-size:16px;color:var(--paper);">${p.name}</div><div class="gcheck">✓</div>`;
+    row.onclick=()=>{document.querySelectorAll('.gplayer').forEach(r=>r.classList.remove('sel'));row.classList.add('sel');APP.g.sel=i;document.getElementById('cfBtn').classList.add('rdy');SFX.click();};
+    list.appendChild(row);
+  });
+}
+function confirmGuess(){
+  if(APP.g.sel===null){showToast('Pehle kisi ko chunein!');return;}
+  const ok=APP.g.sel===APP.g.si;calcScores(ok);showResult(ok);
+}
+
+// ════════════════════════════════
+// SCORES
+// ════════════════════════════════
+function calcScores(ok){
+  const d={};APP.g.players.forEach(p=>d[p.name]=0);
+  d[APP.g.players[APP.g.bi].name]+=50;
+  if(ok){d[APP.g.players[APP.g.wi].name]+=40;d[APP.g.players[APP.g.si].name]+=20;APP.stats.correct++;}
+  else{d[APP.g.players[APP.g.ci].name]+=30;APP.stats.chor_esc++;}
+  APP.g.players.forEach(p=>{APP.g.scores[p.name]=(APP.g.scores[p.name]||0)+(d[p.name]||0);});
+  APP.g.deltas=d;APP.stats.badshah++;saveS();
+  bcastToAdmin('round_result',{round:APP.g.cur,scores:APP.g.scores,roles:APP.g.roles,players:APP.g.players,correct:ok});
+}
+
+// ════════════════════════════════
+// RESULT
+// ════════════════════════════════
+function showResult(ok){
+  document.getElementById('resBanner').className='rsbanner '+(ok?'ok':'ng');
+  document.getElementById('resVerdict').textContent=ok?'SAHI JAWAB! ✅':'GALAT FAISLA! ❌';
+  document.getElementById('resEmoji').textContent=ok?'🎉':'😈';
+  document.getElementById('resDesc').textContent=ok?`${APP.g.players[APP.g.wi].name} ne ${APP.g.players[APP.g.si].name} ko pakad liya!`:`Chor ${APP.g.players[APP.g.ci].name} bach gaya! 🦹`;
+  document.getElementById('resRdLbl').textContent=`Round ${APP.g.cur} Result`;
+  document.getElementById('resLeft').textContent=`${APP.g.rounds-APP.g.cur} left`;
+  document.getElementById('sbRd').textContent=`Round ${APP.g.cur}/${APP.g.rounds}`;
+  const nb=document.getElementById('nxtBtn');
+  if(APP.g.cur>=APP.g.rounds){nb.textContent='🏆 FINAL RESULT';nb.onclick=endGame;}
+  else{nb.textContent='AGLA ROUND ▶';nb.onclick=nextRound;}
+  // Roles grid
+  const rg=document.getElementById('rolesGrid');rg.innerHTML='';
+  APP.g.players.forEach((p,i)=>{const r=APP.g.roles[i],inf=ROLES[r];const c=document.createElement('div');c.className='rrc';c.style.animationDelay=(i*.1)+'s';c.innerHTML=`<div style="font-size:28px;">${inf.e}</div><div style="font-family:'Cinzel Decorative',serif;font-size:10px;color:var(--gold);">${r}</div><div style="font-size:13px;color:var(--paper);">${p.name}</div>`;rg.appendChild(c);});
+  // Scores
+  buildSRows();
+  if(ok){SFX.ok();confetti();}else SFX.ng();
+  showScreen('result');
+}
+function buildSRows(){
+  const s=[...APP.g.players].sort((a,b)=>(APP.g.scores[b.name]||0)-(APP.g.scores[a.name]||0));
+  const c=document.getElementById('scoreRows');c.innerHTML='';
+  s.forEach((p,i)=>{const d=APP.g.deltas[p.name]||0;const row=document.createElement('div');row.className='srow';row.innerHTML=`<div class="srrank ${i===0?'top':''}">${i===0?'👑':i+1}</div><div class="srav">${AVS[APP.g.players.indexOf(p)%AVS.length]}</div><div style="flex:1;font-size:14px;color:var(--paper);">${p.name}</div><div class="srpts">${APP.g.scores[p.name]||0}</div><div class="srdelta">${d>0?'+'+d:d||''}</div>`;c.appendChild(row);});
+}
+function react(msg){SFX.click();showToast(msg);}
+function nextRound(){
+  SFX.click();APP.g.cur++;
+  const n=APP.g.players.length;let pool=['BADSHAH','WAZIR','CHOR','SIPAHI'];
+  if(APP.g.mode==='party')pool.push('CHOR');
+  while(pool.length<n)pool.push(Math.random()>.5?'CHOR':'SIPAHI');
+  pool=pool.slice(0,n);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  APP.g.roles=pool;APP.g.wi=pool.indexOf('WAZIR');APP.g.si=pool.indexOf('SIPAHI');APP.g.ci=pool.indexOf('CHOR');APP.g.bi=pool.indexOf('BADSHAH');
+  APP.rev.idx=0;showScreen('shuffle');animShuffle();
+}
+function endGame(){
+  const s=[...APP.g.players].sort((a,b)=>(APP.g.scores[b.name]||0)-(APP.g.scores[a.name]||0));
+  const win=s[0];document.getElementById('winName').textContent=win.name;document.getElementById('winScore').textContent=`${APP.g.scores[win.name]||0} Points`;
+  const fr=document.getElementById('finalRows');fr.innerHTML='';
+  s.forEach((p,i)=>{const row=document.createElement('div');row.className='srow';row.innerHTML=`<div class="srrank ${i===0?'top':''}">${i===0?'👑':i+1}</div><div class="srav">${AVS[APP.g.players.indexOf(p)%AVS.length]}</div><div style="flex:1;font-size:14px;color:var(--paper);">${p.name}</div><div class="srpts">${APP.g.scores[p.name]||0}</div><div class="srdelta"></div>`;fr.appendChild(row);});
+  const xp=Math.floor(Object.values(APP.g.deltas||{}).reduce((a,b)=>a+b,0)*.5)+50;
+  APP.stats.xp+=xp;APP.stats.games++;
+  if(APP.profile?.name&&win.name===APP.profile.name)APP.stats.wins++;
+  APP.g.scores={};saveS();updateHomeUI();
+  bcastToAdmin('game_end',{winner:win.name,players:APP.g.players,totalRounds:APP.g.rounds,stats:APP.stats,profile:APP.profile});
+  SFX.win();confetti();confetti();showScreen('winner');
+}
+function saveS(){
+  localStorage.setItem('bwcs_s',JSON.stringify(APP.stats));
+  bcastToAdmin('stats_update',{stats:APP.stats,profile:APP.profile});
+}
+
+// ════════════════════════════════
+// BROADCAST CHANNEL (Admin Link)
+// ════════════════════════════════
+const BWCS_CH=new BroadcastChannel('bwcs_admin_link');
+function bcastToAdmin(type,data){
+  try{BWCS_CH.postMessage({type,data,ts:Date.now()});}catch(e){}
+}
+// Listen for admin commands
+BWCS_CH.onmessage=function(ev){
+  const {type,data}=ev.data||{};
+  if(type==='ping'){bcastToAdmin('pong',{profile:APP.profile,stats:APP.stats,screen:document.querySelector('.screen.active')?.id||'unknown'});}
+  if(type==='admin_announce'&&data?.msg){showToast('📢 '+data.msg);}
+};
+
+// ════════════════════════════════
+// LEADERBOARD
+// ════════════════════════════════
+function buildLB(){
+  // Sirf apni real stats + server se jo aaye
+  const me=APP.profile?{n:APP.profile.name+' (Aap)',sc:APP.stats.xp,rk:getRank(APP.stats.xp).i+' '+getRank(APP.stats.xp).n,av:APP.profile.avatar,w:APP.stats.wins,isMe:true}:null;
+  const serverPlayers=APP.lbServerData||[];
+  const full=[...serverPlayers,...(me?[me]:[])].sort((a,b)=>b.sc-a.sc);
+
+  if(full.length===0){
+    document.getElementById('podium').innerHTML='<div style="font-size:12px;color:var(--paper2);opacity:.5;text-align:center;width:100%;padding:20px;">Abhi koi data nahi — game khelo!</div>';
+    document.getElementById('lbRows').innerHTML='';
+    return;
+  }
+
+  const pa=[full[1]||full[0],full[0],full[2]||full[0]];
+  const pod=document.getElementById('podium');pod.innerHTML='';
+  pa.forEach((p,i)=>{const sl=document.createElement('div');sl.className='pslot';sl.innerHTML=`<div class="pav">${p.av}</div><div style="font-size:10px;color:var(--paper2);text-align:center;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.n}</div><div style="font-family:'Cinzel Decorative',serif;font-size:11px;color:var(--gold);">${p.sc}</div><div class="pbar"><div style="font-family:'Cinzel Decorative',serif;font-size:18px;color:var(--gold);">${[2,1,3][i]}</div></div>`;pod.appendChild(sl);});
+  const rows=document.getElementById('lbRows');rows.innerHTML='';
+  full.forEach((p,i)=>{const el=document.createElement('div');el.className='lbrow'+(p.isMe?' me':'');el.innerHTML=`<div style="width:24px;font-family:'Cinzel Decorative',serif;font-size:${i<3?'17px':'13px'};color:${i<3?'var(--gold)':'var(--gold-dark)'};text-align:center;">${i===0?'👑':i+1}</div><div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">${p.av}</div><div style="flex:1;"><div style="font-size:14px;color:var(--paper);">${p.n}</div><div style="font-size:10px;color:var(--gold-dark);">${p.rk} · ${p.w||0} wins</div></div><div style="font-family:'Cinzel Decorative',serif;font-size:15px;color:var(--gold);">${p.sc}</div>`;rows.appendChild(el);});
+}
+
+// ════════════════════════════════
+// PROFILE
+// ════════════════════════════════
+function buildProfile(){
+  if(!APP.profile)return;
+  document.getElementById('profAv').textContent=APP.profile.avatar;
+  document.getElementById('profName').textContent=APP.profile.name;
+  const rk=getRank(APP.stats.xp);document.getElementById('profRank').textContent=`${rk.i} ${rk.n} · ${APP.stats.xp} XP`;
+  document.getElementById('profLang').textContent={urdu:'زبان: اردو',hindi:'भाषा: हिंदी',english:'Language: English'}[APP.profile.lang||'urdu'];
+  document.getElementById('stGames').textContent=APP.stats.games;document.getElementById('stWins').textContent=APP.stats.wins;document.getElementById('stXP').textContent=APP.stats.xp;
+  const rr=document.getElementById('rankRoad');rr.innerHTML='';
+  RANKS.forEach(r=>{const done=APP.stats.xp>=r.min;const el=document.createElement('div');el.className='rankstep';el.innerHTML=`<div style="font-size:20px;width:32px;text-align:center;">${r.i}</div><div style="flex:1;"><div style="font-size:13px;color:${done?'var(--gold)':'var(--paper2)'};">${r.n}</div><div style="font-size:10px;color:var(--gold-dark);">${r.min.toLocaleString()} XP</div></div><div style="font-size:14px;">${done?'✅':'🔒'}</div>`;rr.appendChild(el);});
+  const ag=document.getElementById('achGrid');ag.innerHTML='';
+  ACHS.forEach(a=>{const v=APP.stats[a.s]||0,done=v>=a.req;const c=document.createElement('div');c.className='achcard'+(done?'':' locked');c.innerHTML=`<div style="font-size:26px;margin-bottom:4px;">${a.i}</div><div style="font-family:'Cinzel Decorative',serif;font-size:9px;color:var(--gold);letter-spacing:.5px;">${a.n}</div><div style="font-size:9px;color:var(--paper2);opacity:.55;margin-top:2px;">${a.d}</div><div style="margin-top:5px;font-size:10px;color:var(--gold-dark);">${done?'✅ Done':`${v}/${a.req}`}</div>`;ag.appendChild(c);});
+}
+
+// ════════════════════════════════
+// THEMES
+// ════════════════════════════════
+function buildThemes(){
+  const body=document.getElementById('thBody');body.innerHTML='';
+  THEMES.forEach(t=>{
+    const unlocked=t.free||APP.stats.xp>=1500,isAct=APP.theme===t.id;
+    const card=document.createElement('div');card.className='thcard'+(isAct?' act':'');
+    card.style.background=unlocked?`linear-gradient(135deg,${t.bg}dd,${t.bg}99)`:'rgba(20,8,0,.7)';
+    card.style.borderColor=isAct?'var(--gold)':'rgba(201,168,76,.18)';
+    const badge=isAct?'<div class="thbadge bact">✓ ACTIVE</div>':unlocked?'<div class="thbadge bfree">FREE</div>':'<div class="thbadge block">🔒 UNLOCK</div>';
+    card.innerHTML=`<div class="thprev" style="background:${t.bg};">${t.i}</div><div style="flex:1;"><div style="font-family:'Cinzel Decorative',serif;font-size:13px;color:${isAct?'var(--gold)':'var(--paper)'};">${t.n}</div><div style="font-size:11px;color:var(--paper2);opacity:.65;">${t.d}</div></div>${badge}`;
+    card.onclick=()=>{if(unlocked){APP.theme=t.id;SFX.ok();showToast(`${t.n} theme activate! 🎨`);buildThemes();}else showToast('1500 XP pe unlock hogi! 🔒');};
+    body.appendChild(card);
+  });
+}
+
+// ════════════════════════════════
+// CINEMATIC / CONFETTI / TOAST
+// ════════════════════════════════
+function showCin(em,txt,sub,cb,delay=2200){
+  if(!APP.set.anim){if(cb)cb();return;}
+  document.getElementById('cinEmo').textContent=em;document.getElementById('cinTxt').textContent=txt;document.getElementById('cinSub').textContent=sub;
+  const ov=document.getElementById('cinematic');ov.classList.add('show');
+  setTimeout(()=>{ov.classList.remove('show');if(cb)cb();},delay);
+}
+function confetti(){
+  const cols=['#C9A84C','#F0D080','#8B1A1A','#2ECC71','#E74C3C','#3498DB','#F39C12'];
+  for(let i=0;i<35;i++){const c=document.createElement('div');c.className='cfp';const col=cols[Math.floor(Math.random()*cols.length)];c.style.cssText=`left:${Math.random()*100}vw;top:-10px;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;background:${col};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.8+Math.random()*1.5}s;animation-delay:${Math.random()*.6}s;`;document.body.appendChild(c);setTimeout(()=>c.remove(),3500);}
+}
+function showToast(msg){
+  document.querySelectorAll('.toast').forEach(t=>t.remove());
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),2900);
+}
+
+// ════════════════════════════════
+// MISC
+// ════════════════════════════════
+function resetData(){if(!confirm('Sab data delete hoga?'))return;localStorage.clear();APP.profile=null;APP.stats={games:0,wins:0,xp:0,badshah:0,correct:0,chor_esc:0,shared:0};showToast('Reset ho gaya!');showScreen('intro');}
+function shareApp(){const t='Yaar yeh game khelo! 👑\nBadshah Wazir Chor Sipahi\nbadshahwazir.game';if(navigator.share)navigator.share({title:'BWCS',text:t,url:'https://badshahwazir.game'});else{navigator.clipboard?.writeText(t);showToast('Link copied! 📲');}APP.stats.shared++;saveS();}
+
+// ════════════════════════════════
+// SOCKET.IO — Server Connection
+// ════════════════════════════════
+let SOCK = null;
+let SOCK_CONNECTED = false;
+
+function initSocket(){
+  // Dynamic: if opened from server use server URL, else skip
+  const serverURL = window.location.hostname === 'localhost' || window.location.hostname.includes('vercel') || window.location.hostname.includes('railway') || window.location.port === '3000'
+    ? window.location.origin
+    : null;
+  if(!serverURL){ console.log('Offline mode — no server'); return; }
+
+  try {
+    SOCK = io(serverURL, { transports:['websocket','polling'], reconnection:true });
+
+    SOCK.on('connect', ()=>{
+      SOCK_CONNECTED = true;
+      console.log('Server se connect ho gaye!', SOCK.id);
+      // Identify ourselves
+      SOCK.emit('identify',{ role:'player', profile:APP.profile, stats:APP.stats });
+      document.getElementById('onlineDot')?.style && (document.getElementById('onlineDot').style.background='#00E676');
+    });
+
+    SOCK.on('disconnect', ()=>{
+      SOCK_CONNECTED = false;
+      showToast('Server se disconnect ho gaye! Dobara connect ho raha hai...');
+    });
+
+    SOCK.on('welcome', ({ role })=>{
+      if(role==='player') showToast('Server se jud gaye! 🟢');
+    });
+
+    // Room updates
+    SOCK.on('rooms_list', (rooms)=>{
+      APP.serverRooms = rooms;
+      buildServerRooms(rooms);
+    });
+
+    SOCK.on('room_created', ({ room, players })=>{
+      APP.rm.code = room.code;
+      APP.rm.serverRoom = room;
+      document.getElementById('roomCodeVal').textContent = room.code;
+      buildWLFromServer(players);
+      showToast(`Room ${room.code} ban gaya! Share karo 🎉`);
+    });
+
+    SOCK.on('room_joined', ({ room, players })=>{
+      APP.rm.serverRoom = room;
+      buildWLFromServer(players);
+      showToast(`Room ${room.code} join ho gaye! 🎮`);
+    });
+
+    SOCK.on('room_update', ({ players, room })=>{
+      APP.rm.serverRoom = room;
+      buildWLFromServer(players);
+      // Check if we just got kicked or someone left
+      if(document.getElementById('createRoom')?.classList.contains('active')){
+        document.getElementById('wlCount').textContent = `${players.length}/${room.maxPlayers}`;
+        SFX.ok(); showToast('Room update aaya!');
+      }
+    });
+
+    SOCK.on('you_are_host', ({ code })=>{
+      showToast('Aap ab is room ke host hain! 👑');
+      document.getElementById('roomStartBtn') && (document.getElementById('roomStartBtn').style.display='block');
+    });
+
+    SOCK.on('game_started', ({ myRole, players, rounds, mode, code })=>{
+      // Server assigned roles — set up game
+      APP.g.players = players.map(p=>({name:p.name,avatar:p.avatar}));
+      APP.g.rounds  = rounds;
+      APP.g.mode    = mode;
+      APP.g.cur     = 1;
+      players.forEach(p=>{if(!(p.name in APP.g.scores))APP.g.scores[p.name]=0;});
+
+      // Assign roles based on server
+      const rolePool = players.map(p=>p.name===APP.profile?.name ? myRole : 'HIDDEN');
+      // We only know our own role; others are hidden until reveal
+      APP.g.myServerRole = myRole;
+      APP.g.serverPlayers = players;
+
+      renderPL();
+      showToast(`Game shuru! Aapka role: ${ROLES[myRole]?.e} ${myRole}`);
+      showScreen('shuffle'); animShuffle();
+      bcastToAdmin('game_start', {players, rounds, mode, profile:APP.profile});
+    });
+
+    SOCK.on('round_result', ({ round, scores, correct, from })=>{
+      if(from !== APP.profile?.name){
+        // Update scores from server broadcast
+        Object.entries(scores).forEach(([name,sc])=>{ APP.g.scores[name]=sc; });
+        showToast(`Round ${round} result aaya!`);
+      }
+    });
+
+    SOCK.on('announcement', ({ msg })=>{
+      showToast('📢 ' + msg);
+      SFX.ok();
+    });
+
+    SOCK.on('kicked', ({ msg })=>{
+      showToast('❌ ' + msg);
+      showScreen('home');
+    });
+
+    SOCK.on('error_msg', (msg)=>{
+      showToast('⚠️ ' + msg);
+    });
+
+    SOCK.on('room_chat', ({ from, avatar, msg })=>{
+      appendRoomChat(from, avatar, msg);
+    });
+
+  } catch(e){ console.log('Socket init error:', e); }
+}
+
+function buildServerRooms(rooms){
+  const c = document.getElementById('pubRooms');
+  if(!c) return;
+  if(!rooms || rooms.length===0){
+    c.innerHTML='<div style="padding:20px;text-align:center;opacity:.4;font-size:13px;">Koi room nahi — pehle banao!</div>';
+    document.getElementById('pubRoomCnt').textContent='0 rooms';
+    return;
+  }
+  document.getElementById('pubRoomCnt').textContent=`${rooms.length} open rooms`;
+  c.innerHTML='';
+  rooms.forEach(r=>{
+    const el=document.createElement('div');el.className='ritem';
+    el.innerHTML=`<div style="flex:1"><div style="font-size:14px;color:var(--paper);">👑 ${r.hostName}</div><div style="font-size:10px;color:var(--paper2);opacity:.6;">${r.mode} · ${r.playerCount}/${r.maxPlayers} players · ${r.rounds} rounds</div></div><button class="rjoin" onclick="joinServerRoom('${r.code}')">JOIN</button>`;
+    c.appendChild(el);
+  });
+}
+
+function joinServerRoom(code){
+  if(!SOCK_CONNECTED){ showToast('Server se connection nahi!'); return; }
+  SOCK.emit('join_room',{ code });
+  showScreen('createRoom');
+  document.getElementById('roomCodeVal').textContent=code;
+  document.getElementById('roomStartBtn') && (document.getElementById('roomStartBtn').style.display='none');
+}
+
+function buildWLFromServer(players){
+  const c=document.getElementById('wlPlayers');if(!c)return;
+  c.innerHTML='';
+  players.forEach(p=>{
+    const isMe=p.name===APP.profile?.name;
+    const el=document.createElement('div');el.className='witem';
+    el.innerHTML=`<div class="wav">${p.avatar}</div><div style="flex:1;font-size:14px;color:var(--paper);">${p.name}${isMe?' (Aap)':''}</div><div class="wbadge ${p.host?'host':''}">${p.host?'👑 HOST':'Guest'}</div>`;
+    c.appendChild(el);
+  });
+  const room=APP.rm.serverRoom;
+  if(room) document.getElementById('wlCount').textContent=`${players.length}/${room.maxPlayers}`;
+}
+
+function appendRoomChat(from, avatar, msg){
+  let chatBox=document.getElementById('roomChatBox');
+  if(!chatBox)return;
+  const el=document.createElement('div');
+  el.style.cssText='padding:6px 0;border-bottom:1px solid rgba(201,168,76,.08);font-size:13px;';
+  el.innerHTML=`<span style="color:var(--gold);">${avatar} ${from}:</span> <span style="color:var(--paper2);">${msg}</span>`;
+  chatBox.appendChild(el);chatBox.scrollTop=chatBox.scrollHeight;
+}
+
+function startRoomGameServer(){
+  if(!SOCK_CONNECTED){ showToast('Server se connection nahi!'); return; }
+  SOCK.emit('start_game');
+  showToast('Game start ho raha hai... ⚔️');
+}
+
+function createServerRoom(){
+  if(!SOCK_CONNECTED){ showToast('Server se connection nahi! Offline mode mein khelo.'); showScreen('setup'); return; }
+  SOCK.emit('create_room',{ maxPlayers:APP.rm.max, rounds:APP.rm.rounds, mode:APP.g.mode||'classic' });
+  showScreen('createRoom');
+}
+
+// ════════════════════════════════
+// INIT
+// ════════════════════════════════
+window.addEventListener('load',()=>{
+  initPts();initFP();initDefaultPlayers();renderPL();
+  const sp=localStorage.getItem('bwcs_p'),ss=localStorage.getItem('bwcs_s');
+  if(sp)APP.profile=JSON.parse(sp);if(ss)APP.stats=JSON.parse(ss);
+  if(APP.profile)updateHomeUI();
+  document.addEventListener('touchstart',()=>{try{if(!actx)getCtx();}catch(e){}},{once:true});
+  // BroadcastChannel (same browser tabs)
+  setTimeout(()=>bcastToAdmin('player_online',{profile:APP.profile,stats:APP.stats}),800);
+  // Socket.io (real server)
+  initSocket();
+});
+</script>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</body>
+</html>

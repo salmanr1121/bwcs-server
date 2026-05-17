@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BWCS Admin Panel — Developer Access</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-light:#F0D080;--gold-dark:#8B6914;
+  --deep:#0A0500;--deep2:#150800;--deep3:#1F0D00;
+  --paper:#F2E8D0;--paper2:#E8D5AA;
+  --red:#C0392B;--green:#27ae60;--blue:#2980b9;--purple:#8e44ad;
+  --orange:#e67e22;--teal:#16a085;
+  --border:rgba(201,168,76,0.2);
+  --card:rgba(25,12,0,0.9);
+  --sidebar-w:240px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--deep);color:var(--paper);min-height:100vh;display:flex;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar-w);background:rgba(15,7,0,0.98);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;transition:transform .3s;}
+.sidebar.hidden{transform:translateX(-100%);}
+.sb-logo{padding:20px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.sb-crown{font-size:26px;}
+.sb-title{font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);line-height:1.3;}
+.sb-sub{font-size:9px;color:var(--gold-dark);letter-spacing:1px;}
+.sb-nav{flex:1;overflow-y:auto;padding:10px 0;}
+.sb-section{font-size:9px;color:var(--gold-dark);letter-spacing:2px;padding:14px 18px 6px;text-transform:uppercase;}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 18px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;color:rgba(242,232,208,0.6);font-size:13px;}
+.sb-item:hover{background:rgba(201,168,76,0.06);color:var(--paper);}
+.sb-item.active{background:rgba(201,168,76,0.1);border-left-color:var(--gold);color:var(--gold);}
+.sb-item-icon{font-size:16px;width:20px;text-align:center;}
+.sb-badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;padding:2px 7px;border-radius:10px;font-weight:600;}
+.sb-badge.green{background:var(--green);}
+.sb-footer{padding:14px 18px;border-top:1px solid var(--border);}
+.dev-badge{display:flex;align-items:center;gap:8px;background:rgba(201,168,76,0.1);border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+.dev-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:16px;}
+.dev-name{font-size:12px;color:var(--paper);font-weight:600;}
+.dev-role{font-size:10px;color:var(--gold);font-family:'Cinzel Decorative',serif;}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{background:rgba(15,7,0,0.95);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:50;}
+.menu-toggle{display:none;font-size:20px;cursor:pointer;color:var(--gold);}
+.page-title{font-family:'Cinzel Decorative',serif;font-size:16px;color:var(--gold);flex:1;}
+.topbar-actions{display:flex;align-items:center;gap:10px;}
+.tb-btn{padding:8px 16px;border-radius:8px;font-size:12px;cursor:pointer;font-weight:500;border:none;transition:all .2s;}
+.tb-btn.primary{background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:var(--deep);font-family:'Cinzel Decorative',serif;letter-spacing:.5px;}
+.tb-btn.ghost{background:rgba(201,168,76,0.08);border:1px solid var(--border);color:var(--paper);}
+.tb-btn:active{transform:scale(.96);}
+.live-dot{display:inline-block;width:8px;height:8px;background:#00E676;border-radius:50%;box-shadow:0 0 8px #00E676;animation:pdot 1.5s infinite;margin-right:5px;}
+@keyframes pdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.content{flex:1;padding:24px;overflow-y:auto;}
+
+/* ── CARDS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:12px 12px 0 0;}
+.stat-card.gold::before{background:linear-gradient(90deg,var(--gold-dark),var(--gold));}
+.stat-card.green::before{background:linear-gradient(90deg,#1a5c2a,var(--green));}
+.stat-card.blue::before{background:linear-gradient(90deg,#0d2a4a,var(--blue));}
+.stat-card.purple::before{background:linear-gradient(90deg,#3d1a5c,var(--purple));}
+.sc-label{font-size:11px;color:var(--paper2);opacity:.6;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.sc-val{font-family:'Cinzel Decorative',serif;font-size:28px;color:var(--gold);}
+.sc-sub{font-size:11px;margin-top:4px;color:var(--green);}
+.sc-icon{position:absolute;right:16px;top:16px;font-size:28px;opacity:.25;}
+
+/* ── SECTION ── */
+.section{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px;}
+.sec-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.sec-title{font-family:'Cinzel Decorative',serif;font-size:13px;color:var(--gold);}
+.sec-body{padding:20px;}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;color:var(--gold-dark);letter-spacing:1px;text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);background:rgba(201,168,76,0.04);}
+.tbl td{padding:11px 14px;border-bottom:1px solid rgba(201,168,76,0.07);font-size:13px;color:var(--paper2);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(201,168,76,0.04);}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:10px;font-weight:600;}
+.badge.active{background:rgba(39,174,96,.2);color:var(--green);border:1px solid rgba(39,174,96,.3);}
+.badge.inactive{background:rgba(192,57,43,.2);color:var(--red);border:1px solid rgba(192,57,43,.3);}
+.badge.free{background:rgba(39,174,96,.15);color:var(--green);}
+.badge.paid{background:rgba(201,168,76,.15);color:var(--gold);}
+.badge.pending{background:rgba(230,126,34,.2);color:var(--orange);}
+
+/* ── FORM ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:11px;color:var(--gold-dark);letter-spacing:1px;text-transform:uppercase;}
+.form-input{background:rgba(45,21,0,.8);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--paper);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .2s;}
+.form-input:focus{border-color:var(--gold);}
+.form-input::placeholder{color:rgba(242,232,208,.25);}
+.form-select{background:rgba(45,21,0,.9);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--paper);font-size:14px;outline:none;cursor:pointer;}
+.form-select option{background:#150800;}
+.form-textarea{background:rgba(45,21,0,.8);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--paper);font-size:14px;outline:none;resize:vertical;min-height:80px;font-family:'Inter',sans-serif;}
+.form-textarea:focus{border-color:var(--gold);}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;}
+.toggle-lbl{font-size:13px;color:var(--paper2);}
+.tg{width:44px;height:24px;border-radius:12px;position:relative;cursor:pointer;transition:background .3s;flex-shrink:0;}
+.tg.on{background:var(--gold);}
+.tg.off{background:rgba(201,168,76,.2);}
+.tgk{position:absolute;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .3s;box-shadow:0 1px 4px rgba(0,0,0,.3);}
+.tg.on .tgk{left:22px;}
+.tg.off .tgk{left:2px;}
+
+/* ── BUTTONS ── */
+.btn{padding:10px 20px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:500;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px;}
+.btn:active{transform:scale(.96);}
+.btn-gold{background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:var(--deep);font-family:'Cinzel Decorative',serif;letter-spacing:.5px;}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--paper2);}
+.btn-red{background:rgba(192,57,43,.2);border:1px solid rgba(192,57,43,.35);color:var(--red);}
+.btn-green{background:rgba(39,174,96,.15);border:1px solid rgba(39,174,96,.3);color:var(--green);}
+.btn-blue{background:rgba(41,128,185,.15);border:1px solid rgba(41,128,185,.3);color:var(--blue);}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+
+/* ── THEME EDITOR ── */
+.theme-list{display:flex;flex-direction:column;gap:8px;}
+.theme-row{display:flex;align-items:center;gap:12px;background:rgba(45,21,0,.6);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+.theme-prev{width:46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.theme-info{flex:1;}
+.theme-name{font-size:13px;color:var(--paper);font-weight:500;}
+.theme-price{font-size:11px;color:var(--gold-dark);margin-top:2px;}
+.theme-actions{display:flex;gap:6px;}
+.icon-btn{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .2s;border:none;}
+.icon-btn:active{transform:scale(.9);}
+.icon-btn.edit{background:rgba(41,128,185,.15);color:var(--blue);}
+.icon-btn.del{background:rgba(192,57,43,.15);color:var(--red);}
+.icon-btn.tog{background:rgba(39,174,96,.15);color:var(--green);}
+
+/* ── PRICING CARD ── */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.price-card{background:rgba(25,12,0,.9);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;position:relative;}
+.price-card.featured{border-color:var(--gold);box-shadow:0 0 20px rgba(201,168,76,.2);}
+.price-popular{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:var(--deep);font-size:9px;font-family:'Cinzel Decorative',serif;padding:3px 14px;border-radius:10px;letter-spacing:.5px;}
+.price-name{font-family:'Cinzel Decorative',serif;font-size:14px;color:var(--gold);margin-bottom:8px;}
+.price-val{font-size:28px;font-weight:700;color:var(--paper);margin:10px 0;}
+.price-val span{font-size:14px;color:var(--paper2);opacity:.6;}
+.price-features{text-align:left;margin:14px 0;display:flex;flex-direction:column;gap:6px;}
+.pf{font-size:12px;color:var(--paper2);display:flex;align-items:center;gap:6px;}
+.pf::before{content:'✓';color:var(--green);font-weight:700;}
+
+/* ── ANALYTICS ── */
+.chart-bar{display:flex;align-items:flex-end;gap:6px;height:100px;padding:10px 0;}
+.bar{flex:1;background:linear-gradient(180deg,var(--gold),var(--gold-dark));border-radius:4px 4px 0 0;transition:height .5s ease;cursor:pointer;position:relative;}
+.bar:hover::after{content:attr(data-val);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--gold);white-space:nowrap;}
+.bar-label{font-size:9px;color:var(--paper2);opacity:.5;text-align:center;margin-top:4px;}
+.bar-wrap{display:flex;flex-direction:column;}
+.chart-wrap{display:flex;gap:3px;}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-bg.show{display:flex;}
+.modal{background:rgba(20,10,0,.98);border:1px solid var(--border);border-radius:14px;padding:24px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;}
+.modal-title{font-family:'Cinzel Decorative',serif;font-size:16px;color:var(--gold);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.modal-close{float:right;cursor:pointer;font-size:18px;color:var(--paper2);background:none;border:none;}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:20px;right:20px;background:rgba(20,10,0,.97);border:1px solid var(--gold);border-radius:10px;padding:12px 20px;font-size:13px;color:var(--gold);z-index:500;animation:toastin .3s ease;display:flex;align-items:center;gap:8px;}
+@keyframes toastin{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeInRow{from{opacity:0;background:rgba(201,168,76,.12)}to{opacity:1;background:transparent}}
+
+/* ── PAGE VIEWS ── */
+.page-view{display:none;}
+.page-view.active{display:block;}
+
+/* ── PUBLISH SECTION ── */
+.publish-box{background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.03));border:2px solid var(--gold);border-radius:14px;padding:22px;text-align:center;}
+.pub-icon{font-size:52px;margin-bottom:10px;}
+.pub-title{font-family:'Cinzel Decorative',serif;font-size:18px;color:var(--gold);margin-bottom:6px;}
+.pub-sub{font-size:13px;color:var(--paper2);opacity:.7;margin-bottom:18px;}
+.pub-options{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px;}
+.pub-opt{background:rgba(25,12,0,.9);border:1px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all .2s;text-align:center;}
+.pub-opt:hover{border-color:var(--gold);background:rgba(201,168,76,.06);}
+.pub-opt-icon{font-size:26px;margin-bottom:6px;}
+.pub-opt-name{font-family:'Cinzel Decorative',serif;font-size:10px;color:var(--gold);letter-spacing:.5px;}
+.pub-opt-desc{font-size:10px;color:var(--paper2);opacity:.55;margin-top:3px;}
+.url-display{background:rgba(45,21,0,.8);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:10px;margin-top:10px;}
+.url-text{flex:1;font-size:13px;color:var(--paper2);font-family:monospace;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .menu-toggle{display:block;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .pub-options{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){
+  .stats-row{grid-template-columns:1fr;}
+  .pub-options{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-crown">👑</div>
+    <div>
+      <div class="sb-title">BWCS</div>
+      <div class="sb-sub">ADMIN PANEL</div>
+    </div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-section">MAIN</div>
+    <div class="sb-item active" onclick="navTo('dashboard',this)"><div class="sb-item-icon">📊</div>Dashboard</div>
+    <div class="sb-item" onclick="navTo('analytics',this)"><div class="sb-item-icon">📈</div>Analytics</div>
+
+    <div class="sb-section">GAME CONTENT</div>
+    <div class="sb-item" onclick="navTo('themes',this)"><div class="sb-item-icon">🎨</div>Themes Manager</div>
+    <div class="sb-item" onclick="navTo('roles',this)"><div class="sb-item-icon">👑</div>Roles & Points</div>
+    <div class="sb-item" onclick="navTo('sounds',this)"><div class="sb-item-icon">🔊</div>Sound Packs</div>
+    <div class="sb-item" onclick="navTo('announcements',this)"><div class="sb-item-icon">📢</div>Announcements<div class="sb-badge green">NEW</div></div>
+
+    <div class="sb-section">MONETIZATION</div>
+    <div class="sb-item" onclick="navTo('pricing',this)"><div class="sb-item-icon">💰</div>Pricing Plans</div>
+    <div class="sb-item" onclick="navTo('shop',this)"><div class="sb-item-icon">🛒</div>Shop Items</div>
+    <div class="sb-item" onclick="navTo('promo',this)"><div class="sb-item-icon">🎁</div>Promo Codes</div>
+    <div class="sb-item" onclick="navTo('revenue',this)"><div class="sb-item-icon">💳</div>Revenue<div class="sb-badge">PKR 0</div></div>
+
+    <div class="sb-section">PLAYERS</div>
+    <div class="sb-item" onclick="navTo('users',this)"><div class="sb-item-icon">👥</div>Users</div>
+    <div class="sb-item" onclick="navTo('rooms',this)"><div class="sb-item-icon">🚪</div>Active Rooms</div>
+    <div class="sb-item" onclick="navTo('leaderboard',this)"><div class="sb-item-icon">🏆</div>Leaderboard</div>
+
+    <div class="sb-section">PUBLISH</div>
+    <div class="sb-item" onclick="navTo('publish',this)"><div class="sb-item-icon">🚀</div>Publish / Deploy<div class="sb-badge green">GO LIVE</div></div>
+    <div class="sb-item" onclick="navTo('versions',this)"><div class="sb-item-icon">📦</div>Versions</div>
+
+    <div class="sb-section">SYSTEM</div>
+    <div class="sb-item" onclick="navTo('settings',this)"><div class="sb-item-icon">⚙️</div>Settings</div>
+    <div class="sb-item" onclick="navTo('backup',this)"><div class="sb-item-icon">💾</div>Backup / Export</div>
+  </div>
+  <div class="sb-footer">
+    <div class="dev-badge">
+      <div class="dev-av">👨‍💻</div>
+      <div><div class="dev-name" id="devName">Developer</div><div class="dev-role">ADMIN ACCESS</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
+    <div class="page-title" id="pageTitle">📊 Dashboard</div>
+    <div class="topbar-actions">
+      <div style="font-size:12px;color:#00E676;"><span class="live-dot"></span>System Online</div>
+      <button class="tb-btn ghost" onclick="showToast('✅ Changes saved!')">💾 Save</button>
+      <button class="tb-btn primary" onclick="navTo('publish',document.querySelector('.sb-item:nth-child(20))'))">🚀 Publish</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div class="page-view active" id="page-dashboard">
+      <div class="stats-row">
+        <div class="stat-card gold"><div class="sc-label">Total Users</div><div class="sc-val" id="sc-users">0</div><div class="sc-sub">+0 today</div><div class="sc-icon">👥</div></div>
+        <div class="stat-card green"><div class="sc-label">Games Played</div><div class="sc-val" id="sc-games">0</div><div class="sc-sub">All time</div><div class="sc-icon">🎮</div></div>
+        <div class="stat-card blue"><div class="sc-label">Active Rooms</div><div class="sc-val" id="sc-rooms">0</div><div class="sc-sub">Right now</div><div class="sc-icon">🚪</div></div>
+        <div class="stat-card purple"><div class="sc-label">Revenue (PKR)</div><div class="sc-val" id="sc-rev">0</div><div class="sc-sub">This month</div><div class="sc-icon">💰</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+        <div class="section">
+          <div class="sec-head"><div class="sec-title">📢 Quick Actions</div></div>
+          <div class="sec-body" style="display:flex;flex-direction:column;gap:8px;">
+            <button class="btn btn-gold" onclick="navTo('publish',null)" style="width:100%;justify-content:center;">🚀 App Publish Karo</button>
+            <button class="btn btn-green" onclick="navTo('themes',null)" style="width:100%;justify-content:center;">🎨 New Theme Add Karo</button>
+            <button class="btn btn-blue" onclick="navTo('announcements',null)" style="width:100%;justify-content:center;">📢 Announcement Bhejo</button>
+            <button class="btn btn-ghost" onclick="navTo('promo',null)" style="width:100%;justify-content:center;">🎁 Promo Code Banao</button>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sec-head"><div class="sec-title">⚡ System Status</div></div>
+          <div class="sec-body" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;color:var(--paper2);">Game Engine</span><span class="badge active">✓ Running</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;color:var(--paper2);">Sound System</span><span class="badge active">✓ Active</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;color:var(--paper2);">Save System</span><span class="badge active">✓ LocalStorage</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;color:var(--paper2);">Player Link</span><span id="playerLinkStatus" class="badge inactive">✗ Disconnected</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;color:var(--paper2);">Version</span><span style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);">v3.0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE PLAYER FEED -->
+      <div class="section" style="margin-bottom:20px;">
+        <div class="sec-head">
+          <div class="sec-title">🎮 Live Player Activity</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="font-size:11px;color:var(--paper2);" id="livePlayerName">Koi player nahi</span>
+            <button class="btn btn-ghost" style="padding:5px 10px;font-size:11px;" onclick="pingPlayer()">📡 Ping</button>
+          </div>
+        </div>
+        <div class="sec-body" style="padding:0;">
+          <table class="tbl">
+            <thead><tr><th>Time</th><th>Event</th><th>Player</th><th>Detail</th></tr></thead>
+            <tbody id="liveActivityTable">
+              <tr><td colspan="4" style="text-align:center;opacity:.4;padding:20px;">Player panel kholo — events yahan aayenge ⚡</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">📋 Recent Activity</div><button class="btn btn-ghost" style="padding:6px 12px;font-size:11px;" onclick="refreshActivity()">↻ Refresh</button></div>
+        <div class="sec-body" style="padding:0;">
+          <table class="tbl">
+            <thead><tr><th>Time</th><th>Event</th><th>Detail</th><th>Status</th></tr></thead>
+            <tbody id="activityTable">
+              <tr><td style="color:var(--gold-dark);">Just now</td><td>Admin Login</td><td>Developer accessed panel</td><td><span class="badge active">Success</span></td></tr>
+              <tr><td style="color:var(--gold-dark);">1m ago</td><td>Game Loaded</td><td>v3.0 initialized</td><td><span class="badge active">OK</span></td></tr>
+              <tr><td style="color:var(--gold-dark);">5m ago</td><td>File Created</td><td>bwcs-admin-panel.html</td><td><span class="badge active">Done</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ANALYTICS ═══ -->
+    <div class="page-view" id="page-analytics">
+      <div class="stats-row">
+        <div class="stat-card gold"><div class="sc-label">Daily Active</div><div class="sc-val">0</div><div class="sc-sub">Users today</div><div class="sc-icon">📱</div></div>
+        <div class="stat-card green"><div class="sc-label">Avg Session</div><div class="sc-val">—</div><div class="sc-sub">minutes</div><div class="sc-icon">⏱️</div></div>
+        <div class="stat-card blue"><div class="sc-label">Rounds/Game</div><div class="sc-val">—</div><div class="sc-sub">average</div><div class="sc-icon">🔄</div></div>
+        <div class="stat-card purple"><div class="sc-label">Retention</div><div class="sc-val">—</div><div class="sc-sub">Day 7</div><div class="sc-icon">📊</div></div>
+      </div>
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">📈 Games Played (Last 7 Days)</div></div>
+        <div class="sec-body">
+          <div class="chart-wrap" id="analyticsChart"></div>
+          <div style="font-size:11px;color:var(--paper2);opacity:.5;margin-top:10px;text-align:center;">Data will populate as users play</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">🗺️ Top Countries</div></div>
+        <div class="sec-body">
+          <table class="tbl">
+            <thead><tr><th>Country</th><th>Users</th><th>Games</th><th>Revenue</th></tr></thead>
+            <tbody>
+              <tr><td>🇵🇰 Pakistan</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>🇬🇧 United Kingdom</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>🇦🇪 UAE</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>🇺🇸 USA</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>🇨🇦 Canada</td><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ THEMES MANAGER ═══ -->
+    <div class="page-view" id="page-themes">
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-title">🎨 Themes Manager</div>
+          <button class="btn btn-gold" onclick="openModal('addTheme')">＋ New Theme</button>
+        </div>
+        <div class="sec-body">
+          <div class="theme-list" id="themeList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ROLES & POINTS ═══ -->
+    <div class="page-view" id="page-roles">
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">👑 Roles & Points Editor</div><button class="btn btn-ghost" onclick="saveRoles()">💾 Save Changes</button></div>
+        <div class="sec-body">
+          <div class="form-grid">
+            <div class="form-group"><div class="form-label">👑 Badshah Points</div><input class="form-input" type="number" id="pt-badshah" value="50"></div>
+            <div class="form-group"><div class="form-label">🤝 Wazir (Correct Guess)</div><input class="form-input" type="number" id="pt-wazir" value="40"></div>
+            <div class="form-group"><div class="form-label">👮 Sipahi (Caught)</div><input class="form-input" type="number" id="pt-sipahi" value="20"></div>
+            <div class="form-group"><div class="form-label">🦹 Chor (Wazir Wrong)</div><input class="form-input" type="number" id="pt-chor" value="30"></div>
+            <div class="form-group"><div class="form-label">XP Per Round Win</div><input class="form-input" type="number" id="pt-xp" value="25"></div>
+            <div class="form-group"><div class="form-label">Ranked Mode XP Bonus</div><input class="form-input" type="number" id="pt-ranked" value="50"></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-gold" onclick="saveRoles()">💾 Save Points</button><button class="btn btn-ghost" onclick="resetRoles()">↺ Reset Default</button></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">🎮 Game Mode Settings</div></div>
+        <div class="sec-body">
+          <div class="toggle-row"><span class="toggle-lbl">Classic Mode</span><div class="tg on" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="tgk"></div></div></div>
+          <div class="toggle-row"><span class="toggle-lbl">Party Mode (Double Chor)</span><div class="tg on" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="tgk"></div></div></div>
+          <div class="toggle-row"><span class="toggle-lbl">Family Mode</span><div class="tg on" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="tgk"></div></div></div>
+          <div class="toggle-row"><span class="toggle-lbl">Ranked Mode</span><div class="tg on" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="tgk"></div></div></div>
+          <div class="toggle-row"><span class="toggle-lbl">Custom Mode</span><div class="tg off" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="tgk"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SOUND PACKS ═══ -->
+    <div class="page-view" id="page-sounds">
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">🔊 Sound Packs Manager</div><button class="btn btn-gold" onclick="openModal('addSound')">＋ Add Pack</button></div>
+        <div class="sec-body">
+          <table class="tbl">
+            <thead><tr><th>Pack Name</th><th>Type</th><th>Files</th><th>Status</th><th>Price</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>🎵 Default Web Audio</td><td>Generated</td><td>Built-in</td><td><span class="badge active">Active</span></td><td><span class="badge free">Free</span></td><td><div style="display:flex;gap:6px;"><div class="icon-btn tog" onclick="showToast('Default cannot be disabled')">✓</div></div></td></tr>
+              <tr><td>📜 Classic Paper</td><td>SFX Pack</td><td>6 files</td><td><span class="badge active">Active</span></td><td><span class="badge free">Free</span></td><td><div style="display:flex;gap:6px;"><div class="icon-btn edit" onclick="showToast('Edit sound pack')">✏️</div><div class="icon-btn del" onclick="showToast('Cannot delete default')">🗑️</div></div></td></tr>
+              <tr><td>☕ Chai Dhaba Ambience</td><td>Ambient</td><td>3 files</td><td><span class="badge inactive">Locked</span></td><td><span class="badge paid">PKR 99</span></td><td><div style="display:flex;gap:6px;"><div class="icon-btn edit" onclick="editSoundPack('chai')">✏️</div><div class="icon-btn tog" onclick="showToast('Pack toggled')">👁️</div></div></td></tr>
+              <tr><td>🌙 Rooftop Night</td><td>Ambient</td><td>4 files</td><td><span class="badge inactive">Locked</span></td><td><span class="badge paid">PKR 149</span></td><td><div style="display:flex;gap:6px;"><div class="icon-btn edit" onclick="showToast('Edit')">✏️</div><div class="icon-btn tog" onclick="showToast('Pack toggled')">👁️</div></div></td></tr>
+            </tbody>
+          </table>
+          <div class="btn-row"><button class="btn btn-gold" onclick="openModal('addSound')">＋ Upload New Sound Pack</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ANNOUNCEMENTS ═══ -->
+    <div class="page-view" id="page-announcements">
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">📢 Send Announcement</div></div>
+        <div class="sec-body">
+          <div class="form-grid">
+            <div class="form-group"><div class="form-label">Title</div><input class="form-input" placeholder="e.g. New theme available!" id="ann-title"></div>
+            <div class="form-group"><div class="form-label">Type</div>
+              <select class="form-select" id="ann-type">
+                <option>📢 General</option><option>🎉 New Feature</option><option>🔔 Update</option><option>💰 Promo</option><option>⚠️ Maintenance</option>
+              </select>
+            </div>
+            <div class="form-group full"><div class="form-label">Message</div><textarea class="form-textarea" placeholder="Apna message likhein..." id="ann-msg"></textarea></div>
+            <div class="form-group"><div class="form-label">Target</div>
+              <select class="form-select"><option>All Users</option><option>Premium Users</option><option>Pakistan Only</option><option>New Users</option></select>
+            </div>
+            <div class="form-group"><div class="form-label">Schedule</div><input class="form-input" type="datetime-local" id="ann-time"></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-gold" onclick="sendAnnouncement()">📢 Player Ko Bhejo (Live)</button><button class="btn btn-ghost" onclick="scheduleAnn()">📅 Schedule Karo</button></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">📋 Past Announcements</div></div>
+        <div class="sec-body" style="padding:0;">
+          <table class="tbl">
+            <thead><tr><th>Title</th><th>Type</th><th>Sent</th><th>Reach</th><th>Status</th></tr></thead>
+            <tbody id="annTable"><tr><td colspan="5" style="text-align:center;opacity:.4;">No announcements yet</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PRICING ═══ -->
+    <div class="page-view" id="page-pricing">
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">💰 Pricing Plans</div><button class="btn btn-gold" onclick="savePricing()">💾 Save Pricing</button></div>
+        <div class="sec-body">
+          <div class="pricing-grid">
+            <div class="price-card">
+              <div class="price-name">FREE</div>
+              <div class="price-val">PKR <input type="number" value="0" style="width:70px;background:transparent;border:none;color:var(--paper);font-size:24px;font-weight:700;text-align:center;outline:none;"></div>
+              <div class="price-features">
+                <div class="pf">Classic Theme</div>
+                <div class="pf">Chai Dhaba Theme</div>
+                <div class="pf">Pass &amp; Play Mode</div>
+                <div class="pf">Basic Sound FX</div>
+              </div>
+              <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="showToast('Free plan saved')">Edit Features</button>
+            </div>
+            <div class="price-card featured">
+              <div class="price-popular">POPULAR</div>
+              <div class="price-name">WAZIR PACK</div>
+              <div class="price-val">PKR <input type="number" value="299" style="width:80px;background:transparent;border:none;color:var(--gold);font-size:24px;font-weight:700;text-align:center;outline:none;"></div>
+              <div class="price-features">
+                <div class="pf">All Free Features</div>
+                <div class="pf">6 Premium Themes</div>
+                <div class="pf">All Sound Packs</div>
+                <div class="pf">Online Rooms</div>
+                <div class="pf">Voice Narrator</div>
+              </div>
+              <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="showToast('Wazir plan saved')">Edit Features</button>
+            </div>
+            <div class="price-card">
+              <div class="price-name">BADSHAH PACK</div>
+              <div class="price-val">PKR <input type="number" value="599" style="width:80px;background:transparent;border:none;color:var(--paper);font-size:24px;font-weight:700;text-align:center;outline:none;"></div>
+              <div class="price-features">
+                <div class="pf">Everything in Wazir</div>
+                <div class="pf">Badshah Crown Frame</div>
+                <div class="pf">Custom Avatars</div>
+                <div class="pf">Ranked Mode</div>
+                <div class="pf">Priority Support</div>
+              </div>
+              <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="showToast('Badshah plan saved')">Edit Features</button>
+            </div>
+          </div>
+          <div class="btn-row"><button class="btn btn-gold" onclick="savePricing()">💾 All Plans Save Karo</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SHOP ═══ -->
+    <div class="page-view" id="page-shop">
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">🛒 Shop Items</div><button class="btn btn-gold" onclick="openModal('addItem')">＋ Add Item</button></div>
+        <div class="sec-body" style="padding:0;">
+          <table class="tbl">
+            <thead><tr><th>Item</th><th>Type</th><th>Price (PKR)</th><th>Sold</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="shopTable">
+              <tr><td>🌙 Rooftop Theme</td><td>Theme</td><td><input type="number" value="149" style="width:70px;background:rgba(45,21,0,.8);border:1px solid var(--border);border-radius:5px;color:var(--gold);padding:3px 8px;font-size:12px;outline:none;"></td><td>0</td><td><span class="badge active">Live</span></td><td><div style="display:flex;gap:6px;"><div class="icon-btn edit" onclick="showToast('Edit item')">✏️</div><div class="icon-btn del" onclick="delShopItem(this)">🗑️</div></div></td></tr>
+              <tr><td>🏫 School Theme</td><td>Theme</td><td><input type="number" value="129" style="width:70px;background:rgba(45,21,0,.8);border:1px solid var(--border);border-radius:5px;color:var(--gold);padding:3px 8px;font-size:12px;outline:none;"></td><td>0</td><td><span class="badge active">Live</span></td><td><div style="display:flex;gap:6px;"><div class="icon-btn edit" onclick="showToast('Edit item')">✏️</div><div class="icon-btn del" onclick="delShopItem(this)">🗑️</div></div></td></tr>
+              <tr><td>☕ Chai Ambience Pack</td><td>Sound</td><td><input type="number" value="99" style="width:70px;background:rgba(45,21,0,.8);border:1px solid var(--border);border-radius:5px;color:var(--gold);padding:3px 8px;font-size:12px;outline:none;"></td><td>0</td><td><span class="badge active">Live</span></td><td><div style="display:flex;gap:6px;"><div class="icon-btn edit" onclick="showToast('Edit item')">✏️</div><div class="icon-btn del" onclick="delShopItem(this)">🗑️</div></div></td></tr>
+            </tbody>
+          </table>
+          <div class="btn-row"><button class="btn btn-gold" onclick="openModal('addItem')">＋ New Item Add Karo</button><button class="btn btn-ghost" onclick="showToast('Shop prices saved!')">💾 Prices Save Karo</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PROMO CODES ═══ -->
+    <div class="page-view" id="page-promo">
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">🎁 Promo Codes</div><button class="btn btn-gold" onclick="genPromo()">＋ Generate Code</button></div>
+        <div class="sec-body">
+          <div class="form-grid">
+            <div class="form-group"><div class="form-label">Code</div><input class="form-input" id="promo-code" placeholder="e.g. BADSHAH50"></div>
+            <div class="form-group"><div class="form-label">Discount %</div><input class="form-input" type="number" id="promo-disc" placeholder="50"></div>
+            <div class="form-group"><div class="form-label">Max Uses</div><input class="form-input" type="number" id="promo-uses" placeholder="100"></div>
+            <div class="form-group"><div class="form-label">Expires</div><input class="form-input" type="date" id="promo-exp"></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-gold" onclick="addPromo()">＋ Add Code</button><button class="btn btn-ghost" onclick="genPromo()">🎲 Random Generate</button></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">📋 Active Codes</div></div>
+        <div class="sec-body" style="padding:0;"><table class="tbl"><thead><tr><th>Code</th><th>Discount</th><th>Used</th><th>Expires</th><th>Status</th><th>Del</th></tr></thead><tbody id="promoTable"><tr><td colspan="6" style="text-align:center;opacity:.4;">No promo codes yet</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ═══ REVENUE ═══ -->
+    <div class="page-view" id="page-revenue">
+      <div class="stats-row">
+        <div class="stat-card gold"><div class="sc-label">Today</div><div class="sc-val">PKR 0</div><div class="sc-icon">📅</div></div>
+        <div class="stat-card green"><div class="sc-label">This Month</div><div class="sc-val">PKR 0</div><div class="sc-icon">📆</div></div>
+        <div class="stat-card blue"><div class="sc-label">Total</div><div class="sc-val">PKR 0</div><div class="sc-icon">💰</div></div>
+        <div class="stat-card purple"><div class="sc-label">Pending</div><div class="sc-val">PKR 0</div><div class="sc-icon">⏳</div></div>
+      </div>
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">💳 Payment Settings</div><button class="btn btn-ghost" onclick="showToast('Settings saved!')">💾 Save</button></div>
+        <div class="sec-body">
+          <div class="form-grid">
+            <div class="form-group"><div class="form-label">EasyPaisa Number</div><input class="form-input" placeholder="03XX-XXXXXXX" id="ep-num"></div>
+            <div class="form-group"><div class="form-label">JazzCash Number</div><input class="form-input" placeholder="03XX-XXXXXXX" id="jc-num"></div>
+            <div class="form-group"><div class="form-label">Bank Account (IBAN)</div><input class="form-input" placeholder="PK00XXXX..." id="iban"></div>
+            <div class="form-group"><div class="form-label">PayPal Email</div><input class="form-input" placeholder="dev@example.com" id="pp-email"></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-gold" onclick="savePayment()">💾 Payment Info Save Karo</button></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">📋 Transactions</div></div>
+        <div class="sec-body" style="padding:0;"><table class="tbl"><thead><tr><th>Date</th><th>User</th><th>Item</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead><tbody><tr><td colspan="6" style="text-align:center;opacity:.4;">No transactions yet — publish app first!</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ═══ USERS ═══ -->
+    <div class="page-view" id="page-users">
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">👥 Users</div><div style="font-size:12px;color:var(--paper2);opacity:.6;">Data loads when backend is connected</div></div>
+        <div class="sec-body" style="padding:0;">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Name</th><th>Rank</th><th>Games</th><th>XP</th><th>Joined</th><th>Actions</th></tr></thead>
+            <tbody id="usersTable"><tr><td colspan="7" style="text-align:center;opacity:.4;">No users yet — share the game to get players!</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ACTIVE ROOMS ═══ -->
+    <div class="page-view" id="page-rooms">
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">🚪 Active Rooms</div><div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#00E676;"><span class="live-dot"></span>Live</div></div>
+        <div class="sec-body" style="padding:0;">
+          <table class="tbl">
+            <thead><tr><th>Room Code</th><th>Host</th><th>Players</th><th>Mode</th><th>Round</th><th>Action</th></tr></thead>
+            <tbody id="roomsTable"><tr><td colspan="6" style="text-align:center;opacity:.4;">No active rooms — game not published yet</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LEADERBOARD ═══ -->
+    <div class="page-view" id="page-leaderboard">
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">🏆 Global Leaderboard</div><button class="btn btn-ghost" onclick="showToast('Leaderboard refreshed!')">↻ Refresh</button></div>
+        <div class="sec-body" style="padding:0;">
+          <table class="tbl">
+            <thead><tr><th>Rank</th><th>Player</th><th>XP</th><th>Wins</th><th>Country</th><th>Status</th></tr></thead>
+            <tbody id="lbAdminTable"><tr><td colspan="6" style="text-align:center;opacity:.4;">Leaderboard populates after game goes live</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PUBLISH ═══ -->
+    <div class="page-view" id="page-publish">
+      <div class="publish-box" style="margin-bottom:20px;">
+        <div class="pub-icon">🚀</div>
+        <div class="pub-title">App Ko Duniya Tak Pahunchao</div>
+        <div class="pub-sub">In platforms pe publish karo — log download karein, khelein, share karein</div>
+        <div class="pub-options">
+          <div class="pub-opt" onclick="publishTo('GitHub Pages')">
+            <div class="pub-opt-icon">🐙</div>
+            <div class="pub-opt-name">GITHUB PAGES</div>
+            <div class="pub-opt-desc">Free · yourname.github.io</div>
+          </div>
+          <div class="pub-opt" onclick="publishTo('Netlify')">
+            <div class="pub-opt-icon">⚡</div>
+            <div class="pub-opt-name">NETLIFY</div>
+            <div class="pub-opt-desc">Free · auto-deploy</div>
+          </div>
+          <div class="pub-opt" onclick="publishTo('Vercel')">
+            <div class="pub-opt-icon">▲</div>
+            <div class="pub-opt-name">VERCEL</div>
+            <div class="pub-opt-desc">Free · vercel.app</div>
+          </div>
+          <div class="pub-opt" onclick="publishTo('Firebase')">
+            <div class="pub-opt-icon">🔥</div>
+            <div class="pub-opt-name">FIREBASE</div>
+            <div class="pub-opt-desc">Free · + realtime DB</div>
+          </div>
+          <div class="pub-opt" onclick="publishTo('Play Store')">
+            <div class="pub-opt-icon">📱</div>
+            <div class="pub-opt-name">PLAY STORE</div>
+            <div class="pub-opt-desc">Android · $25 one-time</div>
+          </div>
+          <div class="pub-opt" onclick="publishTo('WhatsApp Share')">
+            <div class="pub-opt-icon">📲</div>
+            <div class="pub-opt-name">WHATSAPP</div>
+            <div class="pub-opt-desc">HTML file direct share</div>
+          </div>
+        </div>
+        <button class="btn btn-gold" style="font-size:14px;padding:14px 36px;" onclick="deployNow()">🚀 ABHI DEPLOY KARO</button>
+      </div>
+
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">📋 Publish Instructions</div></div>
+        <div class="sec-body">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="background:rgba(39,174,96,.08);border:1px solid rgba(39,174,96,.2);border-radius:10px;padding:14px;">
+              <div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--green);margin-bottom:8px;">⚡ SABSE AASAAN — Netlify (5 minutes)</div>
+              <div style="font-size:12px;color:var(--paper2);line-height:1.8;opacity:.8;">1. netlify.com pe jaao (free account banao)<br>2. "Deploy manually" chunein<br>3. HTML file drag &amp; drop karo<br>4. Done! URL milega — WhatsApp pe share karo</div>
+            </div>
+            <div style="background:rgba(41,128,185,.08);border:1px solid rgba(41,128,185,.2);border-radius:10px;padding:14px;">
+              <div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--blue);margin-bottom:8px;">📱 WHATSAPP PE DIRECT SHARE</div>
+              <div style="font-size:12px;color:var(--paper2);line-height:1.8;opacity:.8;">HTML file directly WhatsApp pe bhejo<br>Friends "Open with Browser" karein<br>Bilkul game jaisi chalega — offline bhi!</div>
+            </div>
+            <div style="background:rgba(201,168,76,.08);border:1px solid var(--border);border-radius:10px;padding:14px;">
+              <div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);margin-bottom:8px;">🎯 CUSTOM DOMAIN (Professional)</div>
+              <div style="font-size:12px;color:var(--paper2);line-height:1.8;opacity:.8;">badshahwazir.com ya bwcs.pk kharido (PKR ~2000/year)<br>Netlify/Vercel se connect karo<br>Google Play pe PWA publish karo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">📣 Viral Marketing Ideas</div></div>
+        <div class="sec-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:rgba(45,21,0,.6);border:1px solid var(--border);border-radius:10px;padding:12px;"><div style="font-size:18px;margin-bottom:5px;">📲</div><div style="font-size:12px;color:var(--gold);font-weight:600;margin-bottom:3px;">WhatsApp Groups</div><div style="font-size:11px;color:var(--paper2);opacity:.7;">Family, school, hostel groups mein share karo</div></div>
+            <div style="background:rgba(45,21,0,.6);border:1px solid var(--border);border-radius:10px;padding:12px;"><div style="font-size:18px;margin-bottom:5px;">🎵</div><div style="font-size:12px;color:var(--gold);font-weight:600;margin-bottom:3px;">TikTok / Reels</div><div style="font-size:11px;color:var(--paper2);opacity:.7;">Funny moments record karo, viral karo</div></div>
+            <div style="background:rgba(45,21,0,.6);border:1px solid var(--border);border-radius:10px;padding:12px;"><div style="font-size:18px;margin-bottom:5px;">🐦</div><div style="font-size:12px;color:var(--gold);font-weight:600;margin-bottom:3px;">Twitter/X</div><div style="font-size:11px;color:var(--paper2);opacity:.7;">#BadshahWazirChorSipahi trending karwao</div></div>
+            <div style="background:rgba(45,21,0,.6);border:1px solid var(--border);border-radius:10px;padding:12px;"><div style="font-size:18px;margin-bottom:5px;">📺</div><div style="font-size:12px;color:var(--gold);font-weight:600;margin-bottom:3px;">YouTube Shorts</div><div style="font-size:11px;color:var(--paper2);opacity:.7;">Gameplay clips upload karo</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ VERSIONS ═══ -->
+    <div class="page-view" id="page-versions">
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">📦 Version History</div></div>
+        <div class="sec-body" style="padding:0;">
+          <table class="tbl">
+            <thead><tr><th>Version</th><th>File</th><th>Size</th><th>Date</th><th>Notes</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><span style="font-family:'Cinzel Decorative',serif;color:var(--gold);">v3.0</span></td><td>badshah-wazir-chor-sipahi.html</td><td>~101 KB</td><td>Today</td><td>Complete — All features</td><td><div style="display:flex;gap:6px;"><div class="icon-btn edit" onclick="showToast('v3.0 is current version')">👁️</div><div class="icon-btn tog" onclick="downloadV('v3')">⬇️</div></div></td></tr>
+              <tr><td><span style="font-family:'Cinzel Decorative',serif;color:var(--paper2);">v2.0</span></td><td>badshah-wazir-chor-sipahi-v2.html</td><td>~65 KB</td><td>Yesterday</td><td>Bug fixes, privacy system</td><td><div style="display:flex;gap:6px;"><div class="icon-btn tog" onclick="downloadV('v2')">⬇️</div></div></td></tr>
+              <tr><td><span style="font-family:'Cinzel Decorative',serif;color:var(--paper2);opacity:.5;">v1.0</span></td><td>badshah-wazir-chor-sipahi-v1.html</td><td>~42 KB</td><td>2 days ago</td><td>Initial version</td><td><div style="display:flex;gap:6px;"><div class="icon-btn tog" onclick="downloadV('v1')">⬇️</div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SETTINGS ═══ -->
+    <div class="page-view" id="page-settings">
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">⚙️ App Settings</div><button class="btn btn-ghost" onclick="showToast('Settings saved!')">💾 Save</button></div>
+        <div class="sec-body">
+          <div class="form-grid">
+            <div class="form-group"><div class="form-label">App Name</div><input class="form-input" value="Badshah Wazir Chor Sipahi" id="app-name"></div>
+            <div class="form-group"><div class="form-label">Developer Name</div><input class="form-input" value="Developer" id="dev-name-inp" oninput="document.getElementById('devName').textContent=this.value"></div>
+            <div class="form-group"><div class="form-label">Version</div><input class="form-input" value="3.0" id="app-ver"></div>
+            <div class="form-group"><div class="form-label">Default Language</div><select class="form-select"><option>Urdu</option><option>Hindi</option><option>English</option></select></div>
+          </div>
+          <div class="form-group full" style="margin-top:10px;"><div class="form-label">App Description</div><textarea class="form-textarea" id="app-desc">The nostalgic South Asian childhood paper game, now digital. Play Badshah Wazir Chor Sipahi with friends and family!</textarea></div>
+          <div style="margin-top:14px;">
+            <div class="toggle-row"><span class="toggle-lbl">Maintenance Mode</span><div class="tg off" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="tgk"></div></div></div>
+            <div class="toggle-row"><span class="toggle-lbl">New User Registration</span><div class="tg on" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="tgk"></div></div></div>
+            <div class="toggle-row"><span class="toggle-lbl">In-App Purchases</span><div class="tg on" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="tgk"></div></div></div>
+            <div class="toggle-row"><span class="toggle-lbl">Analytics Tracking</span><div class="tg on" onclick="this.classList.toggle('on');this.classList.toggle('off');"><div class="tgk"></div></div></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-gold" onclick="saveAppSettings()">💾 Settings Save Karo</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ BACKUP ═══ -->
+    <div class="page-view" id="page-backup">
+      <div class="section">
+        <div class="sec-head"><div class="sec-title">💾 Backup &amp; Export</div></div>
+        <div class="sec-body" style="display:flex;flex-direction:column;gap:10px;">
+          <button class="btn btn-gold" style="width:100%;justify-content:center;padding:14px;" onclick="exportGame()">⬇️ Game v3.0 Download Karo</button>
+          <button class="btn btn-green" style="width:100%;justify-content:center;padding:14px;" onclick="exportAdmin()">⬇️ Admin Panel Download Karo</button>
+          <button class="btn btn-blue" style="width:100%;justify-content:center;padding:14px;" onclick="exportAll()">📦 Both Files (ZIP)</button>
+          <div style="background:rgba(45,21,0,.6);border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:4px;">
+            <div style="font-family:'Cinzel Decorative',serif;font-size:12px;color:var(--gold);margin-bottom:8px;">📁 Available Files</div>
+            <div style="font-size:13px;color:var(--paper2);line-height:2;">
+              ✅ badshah-wazir-chor-sipahi.html <span style="color:var(--gold-dark);font-size:11px;">(v3.0 — 101KB)</span><br>
+              ✅ bwcs-admin-panel.html <span style="color:var(--gold-dark);font-size:11px;">(This file)</span><br>
+              ✅ badshah-wazir-chor-sipahi-v3-BACKUP.html <span style="color:var(--gold-dark);font-size:11px;">(Backup)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- MODALS -->
+<div class="modal-bg" id="modal-addTheme">
+  <div class="modal">
+    <div class="modal-title">🎨 New Theme Add Karo <button class="modal-close" onclick="closeModal('addTheme')">✕</button></div>
+    <div class="form-grid">
+      <div class="form-group"><div class="form-label">Theme Name</div><input class="form-input" id="th-name" placeholder="e.g. Eid Ki Raat"></div>
+      <div class="form-group"><div class="form-label">Icon/Emoji</div><input class="form-input" id="th-icon" placeholder="🌙" maxlength="2"></div>
+      <div class="form-group"><div class="form-label">Description</div><input class="form-input" id="th-desc" placeholder="Theme description..."></div>
+      <div class="form-group"><div class="form-label">Price (PKR)</div><input class="form-input" type="number" id="th-price" placeholder="0 = Free"></div>
+      <div class="form-group"><div class="form-label">BG Color</div><input class="form-input" type="color" id="th-color" value="#1A0800" style="height:44px;padding:4px;cursor:pointer;"></div>
+      <div class="form-group"><div class="form-label">Status</div><select class="form-select" id="th-status"><option>Active</option><option>Inactive</option><option>Coming Soon</option></select></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-gold" onclick="saveTheme()">✅ Theme Save Karo</button><button class="btn btn-ghost" onclick="closeModal('addTheme')">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-addItem">
+  <div class="modal">
+    <div class="modal-title">🛒 New Shop Item <button class="modal-close" onclick="closeModal('addItem')">✕</button></div>
+    <div class="form-grid">
+      <div class="form-group"><div class="form-label">Item Name</div><input class="form-input" id="item-name" placeholder="e.g. Rooftop Theme"></div>
+      <div class="form-group"><div class="form-label">Type</div><select class="form-select" id="item-type"><option>Theme</option><option>Sound Pack</option><option>Avatar</option><option>Frame</option></select></div>
+      <div class="form-group"><div class="form-label">Price (PKR)</div><input class="form-input" type="number" id="item-price" placeholder="149"></div>
+      <div class="form-group"><div class="form-label">Status</div><select class="form-select" id="item-status"><option>Live</option><option>Draft</option></select></div>
+      <div class="form-group full"><div class="form-label">Description</div><textarea class="form-textarea" id="item-desc" placeholder="Item description..."></textarea></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-gold" onclick="saveShopItem()">✅ Item Add Karo</button><button class="btn btn-ghost" onclick="closeModal('addItem')">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-addSound">
+  <div class="modal">
+    <div class="modal-title">🔊 Sound Pack Add <button class="modal-close" onclick="closeModal('addSound')">✕</button></div>
+    <div class="form-group" style="margin-bottom:12px;"><div class="form-label">Pack Name</div><input class="form-input" id="snd-name" placeholder="e.g. Hostel Vibes"></div>
+    <div class="form-group" style="margin-bottom:12px;"><div class="form-label">Price (PKR)</div><input class="form-input" type="number" id="snd-price" placeholder="0 = Free"></div>
+    <div class="form-group" style="margin-bottom:12px;"><div class="form-label">Description</div><textarea class="form-textarea" id="snd-desc" placeholder="Pack description..."></textarea></div>
+    <div class="btn-row"><button class="btn btn-gold" onclick="saveSoundPack()">✅ Pack Save Karo</button><button class="btn btn-ghost" onclick="closeModal('addSound')">Cancel</button></div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════
+// NAVIGATION
+// ════════════════════════════
+const TITLES={dashboard:'📊 Dashboard',analytics:'📈 Analytics',themes:'🎨 Themes Manager',roles:'👑 Roles & Points',sounds:'🔊 Sound Packs',announcements:'📢 Announcements',pricing:'💰 Pricing Plans',shop:'🛒 Shop Items',promo:'🎁 Promo Codes',revenue:'💳 Revenue',users:'👥 Users',rooms:'🚪 Active Rooms',leaderboard:'🏆 Leaderboard',publish:'🚀 Publish',versions:'📦 Versions',settings:'⚙️ Settings',backup:'💾 Backup'};
+
+function navTo(page, el){
+  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page)?.classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  if(el)el.classList.add('active');
+  document.getElementById('pageTitle').textContent=TITLES[page]||page;
+  if(window.innerWidth<=768)document.getElementById('sidebar').classList.remove('open');
+}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');}
+
+// ════════════════════════════
+// THEMES
+// ════════════════════════════
+const THEME_DATA=[
+  {n:'Classic Paper',i:'📜',d:'Original warm paper vibes',price:0,status:'Active',bg:'#1A0800'},
+  {n:'Chai Dhaba',i:'☕',d:'Street chai shop ambience',price:0,status:'Active',bg:'#1a0d00'},
+  {n:'School Kamra',i:'🏫',d:'90s classroom nostalgia',price:129,status:'Active',bg:'#0a1a0a'},
+  {n:'Rooftop Raat',i:'🌙',d:'Summer nights on rooftop',price:149,status:'Active',bg:'#050520'},
+  {n:'Hostel Life',i:'🛏️',d:'Hostel room memories',price:149,status:'Active',bg:'#1a1200'},
+  {n:'Eid Ki Raat',i:'🌙',d:'Family gatherings on Eid',price:199,status:'Active',bg:'#0d1a0d'},
+  {n:'Shaadi Wala',i:'💍',d:'Wedding hall festivities',price:199,status:'Coming Soon',bg:'#1a001a'},
+  {n:'Gaon Ki Shaam',i:'🌾',d:'Village courtyard evenings',price:99,status:'Active',bg:'#0d1a00'},
+];
+
+function buildThemeList(){
+  const list=document.getElementById('themeList');if(!list)return;list.innerHTML='';
+  THEME_DATA.forEach((t,i)=>{
+    const row=document.createElement('div');row.className='theme-row';
+    row.innerHTML=`<div class="theme-prev" style="background:${t.bg};">${t.i}</div><div class="theme-info"><div class="theme-name">${t.n}</div><div class="theme-price">${t.price===0?'Free':'PKR '+t.price} · ${t.d}</div></div><div style="margin-right:8px;"><span class="badge ${t.status==='Active'?'active':'pending'}">${t.status}</span></div><div class="theme-actions"><div class="icon-btn edit" onclick="editTheme(${i})">✏️</div><div class="icon-btn tog" onclick="toggleTheme(${i},this)">👁️</div><div class="icon-btn del" onclick="delTheme(${i})">🗑️</div></div>`;
+    list.appendChild(row);
+  });
+}
+function editTheme(i){showToast(`Editing "${THEME_DATA[i].n}" — open modal to edit`);}
+function toggleTheme(i,el){THEME_DATA[i].status=THEME_DATA[i].status==='Active'?'Inactive':'Active';buildThemeList();showToast(`${THEME_DATA[i].n} ${THEME_DATA[i].status}`);}
+function delTheme(i){if(i<2){showToast('Default themes cannot be deleted!');return;}THEME_DATA.splice(i,1);buildThemeList();showToast('Theme deleted');}
+function saveTheme(){
+  const n=document.getElementById('th-name').value.trim(),ic=document.getElementById('th-icon').value||'🎨',d=document.getElementById('th-desc').value,p=parseInt(document.getElementById('th-price').value)||0,bg=document.getElementById('th-color').value,s=document.getElementById('th-status').value;
+  if(!n){showToast('Theme naam daalo!');return;}
+  THEME_DATA.push({n,i:ic,d,price:p,status:s,bg});buildThemeList();closeModal('addTheme');showToast(`✅ "${n}" theme add ho gaya!`);
+}
+
+// ════════════════════════════
+// ROLES
+// ════════════════════════════
+function saveRoles(){const b=document.getElementById('pt-badshah').value,w=document.getElementById('pt-wazir').value,s=document.getElementById('pt-sipahi').value,c=document.getElementById('pt-chor').value;showToast(`✅ Points saved! Badshah:${b} Wazir:${w} Sipahi:${s} Chor:${c}`);}
+function resetRoles(){document.getElementById('pt-badshah').value=50;document.getElementById('pt-wazir').value=40;document.getElementById('pt-sipahi').value=20;document.getElementById('pt-chor').value=30;showToast('Points reset to default!');}
+
+// ════════════════════════════
+// ANNOUNCEMENTS
+// ════════════════════════════
+const annList=[];
+function sendAnn(){
+  const t=document.getElementById('ann-title').value.trim(),m=document.getElementById('ann-msg').value.trim(),tp=document.getElementById('ann-type').value;
+  if(!t||!m){showToast('Title aur message daalo!');return;}
+  annList.unshift({t,m,tp,time:'Just now',reach:'All',status:'Sent'});renderAnnTable();
+  document.getElementById('ann-title').value='';document.getElementById('ann-msg').value='';
+  showToast('📢 Announcement sent!');
+}
+function scheduleAnn(){const tim=document.getElementById('ann-time').value;if(!tim){showToast('Date/time chunein!');return;}showToast(`📅 Scheduled for ${tim}`);}
+function renderAnnTable(){
+  const tb=document.getElementById('annTable');tb.innerHTML='';
+  if(!annList.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;opacity:.4;">No announcements yet</td></tr>';return;}
+  annList.forEach(a=>{const row=document.createElement('tr');row.innerHTML=`<td>${a.t}</td><td>${a.tp}</td><td>${a.time}</td><td>${a.reach}</td><td><span class="badge active">${a.status}</span></td>`;tb.appendChild(row);});
+}
+
+// ════════════════════════════
+// PROMO
+// ════════════════════════════
+const promos=[];
+function addPromo(){
+  const code=document.getElementById('promo-code').value.trim().toUpperCase(),disc=document.getElementById('promo-disc').value,uses=document.getElementById('promo-uses').value,exp=document.getElementById('promo-exp').value;
+  if(!code||!disc){showToast('Code aur discount daalo!');return;}
+  promos.push({code,disc,uses:0,maxUses:uses||'∞',exp:exp||'No expiry',status:'Active'});renderPromos();
+  document.getElementById('promo-code').value='';document.getElementById('promo-disc').value='';
+  showToast(`✅ Code "${code}" add ho gaya!`);
+}
+function genPromo(){
+  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let code='BWCS';for(let i=0;i<4;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('promo-code').value=code;showToast(`🎲 Code generated: ${code}`);
+}
+function renderPromos(){
+  const tb=document.getElementById('promoTable');tb.innerHTML='';
+  if(!promos.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;opacity:.4;">No promo codes yet</td></tr>';return;}
+  promos.forEach((p,i)=>{const row=document.createElement('tr');row.innerHTML=`<td style="font-family:'Cinzel Decorative',serif;color:var(--gold);">${p.code}</td><td>${p.disc}% off</td><td>${p.uses}/${p.maxUses}</td><td>${p.exp}</td><td><span class="badge active">${p.status}</span></td><td><div class="icon-btn del" onclick="promos.splice(${i},1);renderPromos();">🗑️</div></td>`;tb.appendChild(row);});
+}
+
+// ════════════════════════════
+// SHOP
+// ════════════════════════════
+function saveShopItem(){
+  const n=document.getElementById('item-name').value.trim(),t=document.getElementById('item-type').value,p=document.getElementById('item-price').value,s=document.getElementById('item-status').value;
+  if(!n||!p){showToast('Item naam aur price daalo!');return;}
+  const tb=document.getElementById('shopTable');const row=document.createElement('tr');
+  row.innerHTML=`<td>${n}</td><td>${t}</td><td><input type="number" value="${p}" style="width:70px;background:rgba(45,21,0,.8);border:1px solid var(--border);border-radius:5px;color:var(--gold);padding:3px 8px;font-size:12px;outline:none;"></td><td>0</td><td><span class="badge ${s==='Live'?'active':'pending'}">${s}</span></td><td><div style="display:flex;gap:6px;"><div class="icon-btn edit" onclick="showToast('Edit')">✏️</div><div class="icon-btn del" onclick="delShopItem(this)">🗑️</div></div></td>`;
+  tb.appendChild(row);closeModal('addItem');showToast(`✅ "${n}" shop mein add ho gaya!`);
+}
+function delShopItem(el){el.closest('tr').remove();showToast('Item removed');}
+function editSoundPack(id){showToast(`Editing ${id} sound pack...`);}
+function saveSoundPack(){const n=document.getElementById('snd-name').value.trim();if(!n){showToast('Pack naam daalo!');return;}closeModal('addSound');showToast(`✅ "${n}" sound pack add ho gaya!`);}
+
+// ════════════════════════════
+// PUBLISH
+// ════════════════════════════
+function publishTo(platform){
+  const instructions={
+    'GitHub Pages':'1. github.com pe repo banao\n2. HTML file upload karo\n3. Settings > Pages > main branch\n4. yourname.github.io/bwcs pe live!',
+    'Netlify':'1. netlify.com pe jaao\n2. "Deploy manually" click karo\n3. HTML file drag & drop karo\n4. URL copy karo — share karo!',
+    'Vercel':'1. vercel.com pe jaao\n2. New project > Upload\n3. HTML file drop karo\n4. yourproject.vercel.app live!',
+    'Firebase':'1. firebase.google.com\n2. New project banao\n3. Hosting enable karo\n4. firebase deploy karo',
+    'Play Store':'1. play.google.com/console\n2. $25 developer fee\n3. APK/PWA upload karo\n4. Review process 3-7 days',
+    'WhatsApp Share':'HTML file seedha WhatsApp pe bhejo!\nFriends "Open in Chrome" karein\nBilkul app jaisa chalega!'
+  };
+  showToast(`📋 Instructions copied for ${platform}!`);
+  alert(`📋 ${platform} Instructions:\n\n${instructions[platform]}`);
+}
+function deployNow(){
+  showToast('🚀 Deploy instructions below!');
+  setTimeout(()=>alert('🚀 SABSE AASAAN TARIKA:\n\n1. netlify.com kholo (free)\n2. "Deploy manually" button dabao\n3. badshah-wazir-chor-sipahi.html drag & drop karo\n4. URL milega — doston ko bhejo!\n\nBilkul 5 minute mein live! 🎉'),500);
+}
+function downloadV(v){showToast(`⬇️ v${v.replace('v','')} — game file download kar rahe hain`);}
+
+// ════════════════════════════
+// SETTINGS / MISC
+// ════════════════════════════
+function saveAppSettings(){showToast('✅ App settings saved!');}
+function savePricing(){showToast('✅ Pricing plans saved!');}
+function savePayment(){showToast('✅ Payment info saved!');}
+function refreshActivity(){
+  const tb=document.getElementById('activityTable');
+  const row=document.createElement('tr');row.innerHTML=`<td style="color:var(--gold-dark);">Just now</td><td>Refresh</td><td>Activity refreshed</td><td><span class="badge active">OK</span></td>`;
+  tb.insertBefore(row,tb.firstChild);showToast('Activity refreshed!');
+}
+function exportGame(){showToast('⬇️ Open game file from downloads folder');}
+function exportAdmin(){showToast('⬇️ Admin panel — this file!');}
+function exportAll(){showToast('📦 Download both files from the file list');}
+
+// ════════════════════════════
+// MODAL
+// ════════════════════════════
+function openModal(id){document.getElementById('modal-'+id).classList.add('show');}
+function closeModal(id){document.getElementById('modal-'+id).classList.remove('show');}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');}));
+
+// ════════════════════════════
+// TOAST
+// ════════════════════════════
+function showToast(msg){
+  document.querySelectorAll('.toast').forEach(t=>t.remove());
+  const t=document.createElement('div');t.className='toast';t.innerHTML=msg;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),3000);
+}
+
+// ════════════════════════════
+// ANALYTICS CHART
+// ════════════════════════════
+function buildChart(){
+  const c=document.getElementById('analyticsChart');if(!c)return;c.innerHTML='';
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const vals=[0,0,0,0,0,0,0];
+  const max=Math.max(...vals,1);
+  days.forEach((d,i)=>{
+    const wrap=document.createElement('div');wrap.className='bar-wrap';wrap.style.flex='1';
+    const bar=document.createElement('div');bar.className='bar';bar.style.height=Math.max((vals[i]/max)*90,4)+'px';bar.setAttribute('data-val',vals[i]);
+    const lbl=document.createElement('div');lbl.className='bar-label';lbl.textContent=d;
+    wrap.appendChild(bar);wrap.appendChild(lbl);c.appendChild(wrap);
+  });
+}
+
+// ════════════════════════════
+// BROADCAST CHANNEL — Player Link
+// ════════════════════════════
+const BWCS_CH = new BroadcastChannel('bwcs_admin_link');
+let liveActivityCount = 0;
+const MAX_LIVE_ROWS = 30;
+
+function pingPlayer(){
+  BWCS_CH.postMessage({type:'ping'});
+  showToast('📡 Ping bheja... player se jawab aa raha hai');
+}
+
+function sendAnnouncement(){
+  const msg = document.getElementById('ann-msg')?.value?.trim();
+  if(!msg){showToast('Message likhein!');return;}
+  BWCS_CH.postMessage({type:'admin_announce',data:{msg}});
+  showToast('📢 Player ko message bheja gaya!');
+}
+
+function addLiveRow(time, event, player, detail, badgeClass='active'){
+  const tb = document.getElementById('liveActivityTable');
+  if(!tb) return;
+  // Remove placeholder
+  const ph = tb.querySelector('td[colspan]');
+  if(ph) ph.closest('tr').remove();
+  // Limit rows
+  while(tb.rows.length >= MAX_LIVE_ROWS) tb.deleteRow(tb.rows.length - 1);
+  const row = document.createElement('tr');
+  row.style.animation = 'fadeInRow .4s ease';
+  row.innerHTML = `<td style="color:var(--gold-dark);white-space:nowrap;">${time}</td><td>${event}</td><td style="color:var(--paper);">${player||'—'}</td><td style="color:var(--paper2);">${detail||''}</td>`;
+  tb.insertBefore(row, tb.firstChild);
+  // Bump total activity count
+  liveActivityCount++;
+}
+
+function nowStr(){
+  const d=new Date();
+  return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')+':'+d.getSeconds().toString().padStart(2,'0');
+}
+
+function setPlayerConnected(name){
+  const el = document.getElementById('playerLinkStatus');
+  if(el){el.className='badge active';el.textContent='✓ Connected';}
+  const nl = document.getElementById('livePlayerName');
+  if(nl && name) nl.textContent = '🟢 ' + name;
+  // Update top stat
+  document.getElementById('sc-users').textContent = '1';
+}
+
+BWCS_CH.onmessage = function(ev){
+  const {type, data} = ev.data || {};
+  const name = data?.profile?.name || data?.winner || '?';
+  const t = nowStr();
+
+  if(type === 'player_online'){
+    setPlayerConnected(name);
+    addLiveRow(t, '🟢 Player Online', name, `XP: ${data?.stats?.xp||0} · Games: ${data?.stats?.games||0}`);
+    document.getElementById('sc-games').textContent = data?.stats?.games || 0;
+  }
+  else if(type === 'profile_created'){
+    setPlayerConnected(name);
+    addLiveRow(t, '👤 Profile Bana', name, `Avatar: ${data?.profile?.avatar||''} · Lang: ${data?.profile?.lang||''}`);
+  }
+  else if(type === 'pong'){
+    setPlayerConnected(name);
+    addLiveRow(t, '📡 Pong Received', name, `Screen: ${data?.screen||'?'} · XP: ${data?.stats?.xp||0}`);
+    showToast(`✅ Player connected: ${name}`);
+  }
+  else if(type === 'game_start'){
+    const players = (data?.players||[]).map(p=>p.name).join(', ');
+    addLiveRow(t, '🎮 Game Shuru', name, `${data?.players?.length||0} players · ${data?.rounds||0} rounds · ${data?.mode||'classic'}`);
+    document.getElementById('sc-rooms').textContent = '1';
+    addActivityRow(t, 'Game Start', `${data?.players?.length} players`, players);
+  }
+  else if(type === 'round_result'){
+    const res = data?.correct ? '✅ Sahi' : '❌ Galat';
+    addLiveRow(t, `⚔️ Round ${data?.round||'?'} ${res}`, name, `Scores: ${Object.entries(data?.scores||{}).map(([k,v])=>k+': '+v).join(' · ')}`);
+  }
+  else if(type === 'game_end'){
+    addLiveRow(t, '🏆 Game Khatam', data?.winner||'?', `Total rounds: ${data?.totalRounds||0} · XP: ${data?.stats?.xp||0}`);
+    document.getElementById('sc-games').textContent = data?.stats?.games || 0;
+    document.getElementById('sc-rooms').textContent = '0';
+    addActivityRow(t, 'Game End', `Winner: ${data?.winner||'?'}`, `Games total: ${data?.stats?.games||0}`);
+  }
+  else if(type === 'stats_update'){
+    document.getElementById('sc-games').textContent = data?.stats?.games || 0;
+    if(data?.profile) setPlayerConnected(data.profile.name);
+  }
+};
+
+function addActivityRow(time, event, detail, extra){
+  const tb = document.getElementById('activityTable');
+  if(!tb) return;
+  const row = document.createElement('tr');
+  row.innerHTML = `<td style="color:var(--gold-dark);">${time}</td><td>${event}</td><td>${detail}</td><td><span class="badge active">Live</span></td>`;
+  tb.insertBefore(row, tb.firstChild);
+  if(tb.rows.length > 20) tb.deleteRow(tb.rows.length - 1);
+}
+
+// ════════════════════════════
+// INIT
+// ════════════════════════════
+window.addEventListener('load',()=>{
+  buildThemeList();buildChart();
+  // Live stats from localStorage
+  try{
+    const s=JSON.parse(localStorage.getItem('bwcs_s')||'{}');
+    document.getElementById('sc-games').textContent=s.games||0;
+    document.getElementById('sc-users').textContent=s.games>0?1:0;
+  }catch(e){}
+  // Dev name from settings
+  const devInp=document.getElementById('dev-name-inp');
+  const saved=localStorage.getItem('bwcs_admin_dev');
+  if(saved){devInp.value=saved;document.getElementById('devName').textContent=saved;}
+  devInp.addEventListener('change',()=>{localStorage.setItem('bwcs_admin_dev',devInp.value);document.getElementById('devName').textContent=devInp.value;});
+  // BroadcastChannel ping (same browser)
+  setTimeout(()=>{ BWCS_CH.postMessage({type:'ping'}); }, 1000);
+  // Socket.io
+  initAdminSocket();
+});
+
+// ════════════════════════════
+// SOCKET.IO ADMIN
+// ════════════════════════════
+let ADMIN_SOCK=null;
+function initAdminSocket(){
+  const serverURL=window.location.hostname==='localhost'||window.location.hostname.includes('vercel')||window.location.hostname.includes('railway')||window.location.port==='3000'
+    ?window.location.origin:null;
+  if(!serverURL){console.log('No server — BroadcastChannel only');return;}
+  try{
+    ADMIN_SOCK=io(serverURL,{transports:['websocket','polling'],reconnection:true});
+    ADMIN_SOCK.on('connect',()=>{
+      console.log('Admin socket connected!');
+      ADMIN_SOCK.emit('identify',{role:'admin'});
+      const el=document.getElementById('playerLinkStatus');
+      if(el){el.className='badge active';el.textContent='✓ Server Online';}
+      showToast('✅ Server se jud gaye!');
+    });
+    ADMIN_SOCK.on('disconnect',()=>{
+      const el=document.getElementById('playerLinkStatus');
+      if(el){el.className='badge inactive';el.textContent='✗ Server Offline';}
+    });
+    ADMIN_SOCK.on('welcome',({role,stats})=>{
+      if(stats){
+        document.getElementById('sc-users').textContent=stats.players||0;
+        document.getElementById('sc-games').textContent=stats.totalGames||0;
+        document.getElementById('sc-rooms').textContent=stats.rooms||0;
+      }
+    });
+    ADMIN_SOCK.on('admin_pong',({dashStats})=>{
+      document.getElementById('sc-users').textContent=dashStats.players||0;
+      document.getElementById('sc-games').textContent=dashStats.totalGames||0;
+      document.getElementById('sc-rooms').textContent=dashStats.rooms||0;
+      showToast('📡 Server stats updated!');
+    });
+    ADMIN_SOCK.on('live_event',({ts,type,player,detail,dashStats})=>{
+      addLiveRow(ts,type,player,detail);
+      if(dashStats){
+        document.getElementById('sc-users').textContent=dashStats.players||0;
+        document.getElementById('sc-games').textContent=dashStats.totalGames||0;
+        document.getElementById('sc-rooms').textContent=dashStats.rooms||0;
+      }
+    });
+    ADMIN_SOCK.on('player_online',({ts,player,detail,dashStats})=>{
+      setPlayerConnected(player);
+      addLiveRow(ts,'🟢 Player Online',player,detail);
+      if(dashStats){document.getElementById('sc-users').textContent=dashStats.players||0;}
+    });
+    ADMIN_SOCK.on('player_offline',({name,ts,dashStats})=>{
+      addLiveRow(ts,'🔴 Player Offline',name,'Disconnected');
+      if(dashStats){document.getElementById('sc-users').textContent=dashStats.players||0;}
+    });
+    ADMIN_SOCK.on('stats_update',({dashStats})=>{
+      if(dashStats){
+        document.getElementById('sc-users').textContent=dashStats.players||0;
+        document.getElementById('sc-games').textContent=dashStats.totalGames||0;
+        document.getElementById('sc-rooms').textContent=dashStats.rooms||0;
+      }
+    });
+    ADMIN_SOCK.on('player_screen',({name,screen})=>{
+      addLiveRow(nowStr(),'📱 Screen Change',name,screen);
+    });
+  }catch(e){console.log('Admin socket error:',e);}
+}
+
+function sendAnnouncementSocket(){
+  const msg=document.getElementById('ann-msg')?.value?.trim();
+  if(!msg){showToast('Message likhein!');return;}
+  // Both channels
+  if(ADMIN_SOCK?.connected){ADMIN_SOCK.emit('admin_announce',{msg,target:'all'});showToast('📢 Server pe bheja gaya!');}
+  BWCS_CH.postMessage({type:'admin_announce',data:{msg}});
+  if(!ADMIN_SOCK?.connected) showToast('📢 Player ko message bheja!');
+}
+// Override sendAnnouncement to use socket version
+function sendAnnouncement(){sendAnnouncementSocket();}
+
+function pingServer(){
+  if(ADMIN_SOCK?.connected){ADMIN_SOCK.emit('admin_ping');showToast('📡 Server ping bheja...');}
+  else{BWCS_CH.postMessage({type:'ping'});showToast('📡 Local ping bheja...');}
+}
+function pingPlayer(){pingServer();}
+
+</script>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</body>
+</html>
